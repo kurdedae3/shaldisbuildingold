@@ -12,7 +12,7 @@ PlayerSettings:
   targetDevice: 2
   useOnDemandResources: 0
   accelerometerFrequency: 60
-  companyName: Purple Chair Team (SHaldi)
+  companyName: dae (kurde/dae)
   productName: SHaldi's Building
   defaultCursor: {fileID: 2800000, guid: e20f4fe154e958e4c8c7c754a6439ee8, type: 3}
   cursorHotspot: {x: 10, y: 2}
@@ -41,9 +41,11 @@ PlayerSettings:
     height: 1
   m_SplashScreenLogos:
   - logo: {fileID: 21300000, guid: f321def4416fd8949a6dfa9150b2dc9b, type: 3}
-    duration: 4
+    duration: 3.59
   - logo: {fileID: 21300000, guid: 2a2040f8f43a1444cacb5a67ac642524, type: 3}
-    duration: 4
+    duration: 3.35
+  - logo: {fileID: 21300000, guid: 2aa386d867ab2ef1486fe106113c1aa3, type: 3}
+    duration: 3.57
   m_VirtualRealitySplashScreen: {fileID: 2800000, guid: dcbdbf446e7190649b952da13cc16518,
     type: 3}
   m_HolographicTrackingLossScreen: {fileID: 0}
@@ -146,7 +148,7 @@ PlayerSettings:
   loadStoreDebugModeEnabled: 0
   visionOSBundleVersion: 1.0
   tvOSBundleVersion: 1.0
-  bundleVersion: 1.4.8.1 (x86_x64)
+  bundleVersion: 1.4.9
   preloadedAssets: []
   metroInputSource: 0
   wsaTransparentSwapchain: 0
@@ -592,7 +594,7 @@ PlayerSettings:
     m_GraphicsJobMode: 0
   m_BuildTargetGraphicsAPIs:
   - m_BuildTarget: WindowsStandaloneSupport
-    m_APIs: 020000001100000015000000080000000b00000012000000
+    m_APIs: 02000000110000001500000012000000
     m_Automatic: 0
   - m_BuildTarget: MacStandaloneSupport
     m_APIs: 1000000011000000

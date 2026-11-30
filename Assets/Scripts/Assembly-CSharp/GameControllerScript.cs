@@ -243,7 +243,7 @@ public class GameControllerScript : MonoBehaviour
         {
             this.ActivateFinaleMode();
         }
-        /*if (this.notebooks == 69 & this.mode == "endless") //this shit was added here when i was making 1.1 but i deleted it and put it into .txt
+        if (this.notebooks == 69 & this.mode == "endless") //this shit was added here when i was making 1.1 but i deleted it and put it into .txt
         {
             this.baldi.SetActive(false);
             this.principal.SetActive(false);
@@ -255,7 +255,7 @@ public class GameControllerScript : MonoBehaviour
             this.whythefuckdidyoucollect69notebooks.SetActive(false);
             PlayerPrefs.SetInt("sixninenotebook", 1);
         }
-        */
+        
     }
 
     public void CollectNotebook()
@@ -356,48 +356,7 @@ public class GameControllerScript : MonoBehaviour
             this.learnMusic.Stop();
             this.schoolMusic.Stop();
         }
-        /*if (this.mode == "dt")
-        {
-            this.cralditutor.SetActive(false);
-            this.craldi.SetActive(true);
-        }*/
     }
-    /*public void ActivateHideNSeekMode()
-    {
-        this.spoopMode = true;
-        this.entrance_0.Lower();
-        this.entrance_1.Lower();
-        this.entrance_2.Lower();
-        this.entrance_3.Lower();
-        this.baldiTutor.SetActive(false);
-        this.baldi.SetActive(true);
-        //if (this.finaleMode) return;
-    }
-    /*
-     public void ActivateSpoopMode()
-     {
-         this.spoopMode = true; //Tells the game its time for spooky
-         this.entrance_0.Lower(); //Lowers all the exits
-         this.entrance_1.Lower();
-         this.entrance_2.Lower();
-         this.entrance_3.Lower();
-         this.baldiTutor.SetActive(false);
-         this.baldi.SetActive(true); //Turns on Baldi
-         this.principal.SetActive(true); //Turns on Principal
-         this.crafters.SetActive(true); //Turns on Crafters
-         this.playtime.SetActive(true); //Turns on Playtime
-         this.gottaSweep.SetActive(true); //Turns on Gotta Sweep
-         this.bully.SetActive(true); //Turns on Bully
-         this.firstPrize.SetActive(true); //Turns on First-Prize
-         this.audioDevice.PlayOneShot(this.aud_Hang); //Plays the hang sound
-         this.learnMusic.Stop(); //Stop all the music
-         this.schoolMusic.Stop();
-         //this.versusbar.SetActive(true); //Turns off the versus bar,
-         //this.versusbarwiths.SetActive(false); //Turns on the versus bar with SHaldi and player on it
-         //i deleted the vsbar because it was useless visual
-         /*else if (this.notebooks == 2 & this.mode == "dt")
-     }
-     */
 
     private void ActivateFinaleMode()
     {
@@ -585,7 +544,7 @@ public class GameControllerScript : MonoBehaviour
             this.itemSlot[this.itemSelected].texture = this.itemTextures[item_ID];
         }
         this.UpdateItemName();
-    }
+    } //holy my vsc shows my commits
 
     public void UseItem()
     {
@@ -649,6 +608,11 @@ public class GameControllerScript : MonoBehaviour
                         this.ResetItem();
                         this.CollectItem(11);
                     }
+                    else if (raycastHit3.collider.name == "RandomItemMachine" & Vector3.Distance(this.playerTransform.position, raycastHit3.transform.position) <= 10f)
+					{
+						this.ResetItem();
+						this.CollectItem(UnityEngine.Random.Range(0, 16));
+					}
                     else if (raycastHit3.collider.name == "PayPhone" & Vector3.Distance(this.playerTransform.position, raycastHit3.transform.position) <= 10f)
                     {
                         raycastHit3.collider.gameObject.GetComponent<TapePlayerScript>().Play();
@@ -700,7 +664,7 @@ public class GameControllerScript : MonoBehaviour
                 base.StartCoroutine(this.BootAnimation());
                 this.ResetItem();
             }
-            else if (this.item[this.itemSelected] == 11) //the powder you have been sniffing also makes you fast af
+            else if (this.item[this.itemSelected] == 11) //the "magic" powder you have been sniffing also makes you fast af
             {
                 this.ResetItem();
                 base.StartCoroutine(Speed());
@@ -709,12 +673,6 @@ public class GameControllerScript : MonoBehaviour
                 this.audioDevice.PlayOneShot(this.aud_Snif);
                 this.player.stamina = this.player.maxStamina * 4f;
                 this.efect.SetActive(true);
-                /*
-                this.hands.SetTrigger("snif");
-                this.hands.ResetTrigger("Walking"); // sets walking animation
-                this.hands.ResetTrigger("Idle"); // resets idle
-                this.hands.ResetTrigger("Use");
-                */
             }
             else if (this.item[this.itemSelected] == 12) //i can take a picture wtih giannt samsung phone,giant samsung phone is also tiny kia car
             {
@@ -771,36 +729,13 @@ public class GameControllerScript : MonoBehaviour
                         raycastHit3.collider.gameObject.GetComponent<TapePlayerScript>().Play();
                         this.ResetItem();
                     }
+                    else if (raycastHit3.collider.name == "RandomItemMachine" & Vector3.Distance(this.playerTransform.position, raycastHit3.transform.position) <= 10f)
+					{
+						this.ResetItem();
+						this.CollectItem(UnityEngine.Random.Range(0, 16));
+					}
                 }
             }
-            /*else if (this.item[this.itemSelected] == 16) //RIP One Polish Złoty, świętujmy to że jeden złoty został usunięty, w huj zbugowany
-            {
-                Ray ray3 = Camera.main.ScreenPointToRay(new Vector3((float)(Screen.width / 2), (float)(Screen.height / 2), 0f));
-                RaycastHit raycastHit3;
-                if (Physics.Raycast(ray3, out raycastHit3))
-                {
-                    if (raycastHit3.collider.name == "BSODAMachine" & Vector3.Distance(this.playerTransform.position, raycastHit3.transform.position) <= 10f)
-                    {
-                        this.ResetItem();
-                        this.CollectItem(4);
-                    }
-                    else if (raycastHit3.collider.name == "ZestyMachine" & Vector3.Distance(this.playerTransform.position, raycastHit3.transform.position) <= 10f)
-                    {
-                        this.ResetItem();
-                        this.CollectItem(1);
-                    }
-                    else if (raycastHit3.collider.name == "PowderMachine" & Vector3.Distance(this.playerTransform.position, raycastHit3.transform.position) <= 10f)
-                    {
-                        this.ResetItem();
-                        this.CollectItem(11);
-                    }
-                    else if (raycastHit3.collider.name == "PayPhone" & Vector3.Distance(this.playerTransform.position, raycastHit3.transform.position) <= 10f)
-                    {
-                        raycastHit3.collider.gameObject.GetComponent<TapePlayerScript>().Play();
-                        this.ResetItem();
-                    }
-                }
-            }*/ 
         }
     }
     //and yes ari, craldi scripts are stil in this mother fuckin mod
@@ -900,7 +835,7 @@ public class GameControllerScript : MonoBehaviour
         }
     }
 
-    public void RushStuff()
+    /*public void RushStuff()
     {
         this.c4.SetActive(true);
     }
@@ -908,7 +843,7 @@ public class GameControllerScript : MonoBehaviour
     public void afterRUSH()
     {
         this.c4soundOBJ.SetActive(true);
-    }
+    }*/
 
 	public void DespawnCrafters()
 	{
@@ -1062,7 +997,7 @@ public class GameControllerScript : MonoBehaviour
 
 	// Token: 0x0400061E RID: 1566
 	public string[] itemNames = new string[] //AAAAAAAAHHHHHHHHHHHHHHH, this havent been updated since Beta 0.2.2, 
-    //hello dear thing, its 1.4.7 already, 25.09.2026
+    //hello dear thing, its 1.4.7 already, 25.09.2026, note, its 30.11.2026, 1.4.9 is commin, and then prob 1.4.10, 1.4.11 AND so fucking on till my lazy ass will have an idea for 1.5 or idk
 	//why would i even update it, like really, i can just edit it in unity
 	{
 		"Nothing",

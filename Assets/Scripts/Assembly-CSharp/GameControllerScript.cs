@@ -100,57 +100,45 @@ public class GameControllerScript : MonoBehaviour
             if ((Input.GetAxis("Mouse ScrollWheel") > 0f && Time.timeScale != 0f))
             {
                 this.DecreaseItemSelection();
+                this.audioDevice.PlayOneShot(this.aud_Scroll);
             }
             else if ((Input.GetAxis("Mouse ScrollWheel") < 0f && Time.timeScale != 0f))
             {
                 this.IncreaseItemSelection();
+                this.audioDevice.PlayOneShot(this.aud_Scroll);
             }
             if (Time.timeScale != 0f)
             {
+
                 if (Input.GetKeyDown(KeyCode.Alpha1))
                 {
                     this.itemSelected = 0;
                     this.UpdateItemSelection();
+                    this.audioDevice.PlayOneShot(this.aud_Scroll);
                 }
                 else if (Input.GetKeyDown(KeyCode.Alpha2))
                 {
                     this.itemSelected = 1;
                     this.UpdateItemSelection();
+                    this.audioDevice.PlayOneShot(this.aud_Scroll);
                 }
                 else if (Input.GetKeyDown(KeyCode.Alpha3))
                 {
                     this.itemSelected = 2;
                     this.UpdateItemSelection();
+                    this.audioDevice.PlayOneShot(this.aud_Scroll);
                 }
                 else if (Input.GetKeyDown(KeyCode.Alpha4))
                 {
                     this.itemSelected = 3;
                     this.UpdateItemSelection();
+                    this.audioDevice.PlayOneShot(this.aud_Scroll);
                 }
                 else if (Input.GetKeyDown(KeyCode.Alpha5))
                 {
                     this.itemSelected = 4;
                     this.UpdateItemSelection();
-                }
-                else if (Input.GetKeyDown(KeyCode.Alpha6))
-                {
-                    this.itemSelected = 5;
-                    this.UpdateItemSelection();
-                }
-                else if (Input.GetKeyDown(KeyCode.Alpha7))
-                {
-                    this.itemSelected = 6;
-                    this.UpdateItemSelection();
-                }
-                else if (Input.GetKeyDown(KeyCode.Alpha8))
-                {
-                    this.itemSelected = 7;
-                    this.UpdateItemSelection();
-                }
-                else if (Input.GetKeyDown(KeyCode.Alpha9)) //minceraft
-                {
-                    this.itemSelected = 8;
-                    this.UpdateItemSelection();
+                    this.audioDevice.PlayOneShot(this.aud_Scroll);
                 }
             }
         }
@@ -439,112 +427,71 @@ public class GameControllerScript : MonoBehaviour
 
 
     private void IncreaseItemSelection()
-    {
-        this.itemSelected++;
-        if (this.itemSelected > 8)
-        {
-            this.itemSelected = 0;
-        }
-        Vector3 targetPos = new Vector3((float)this.itemSelectOffset[this.itemSelected], -13f, 0f);
-        if (moveCoroutine != null)
-            StopCoroutine(moveCoroutine);
-        moveCoroutine = StartCoroutine(MoveItemSelector(targetPos));
-        this.UpdateItemName();
-    }
+	{
+		this.itemSelected++;
+		if (this.itemSelected > 4)
+		{
+			this.itemSelected = 0;
+		}
+		this.itemSelect.anchoredPosition = new Vector3((float)this.itemSelectOffset[this.itemSelected], 15f, 0f); //Moves the item selector background(the red rectangle)
+		this.UpdateItemName();
+	}
 
-    private void DecreaseItemSelection()
-    {
-        this.itemSelected--;
-        if (this.itemSelected < 0)
-        {
-            this.itemSelected = 8;
-        }
-        Vector3 targetPos = new Vector3((float)this.itemSelectOffset[this.itemSelected], -13f, 0f);
-        if (moveCoroutine != null)
-            StopCoroutine(moveCoroutine);
-        moveCoroutine = StartCoroutine(MoveItemSelector(targetPos));
-        this.UpdateItemName();
-    }
-    private IEnumerator MoveItemSelector(Vector3 target)
-    {
-        Vector3 start = itemSelect.anchoredPosition;
-        float duration = 0.3f;
-        float elapsed = 0f;
-        while (elapsed < duration)
-        {
-            elapsed += Time.deltaTime;
-            float t = elapsed / duration;
-            t = 1f - Mathf.Pow(1f - t, 3);
-            itemSelect.anchoredPosition = Vector3.Lerp(start, target, t);
-            yield return null;
+	// Token: 0x06000973 RID: 2419 RVA: 0x000223C4 File Offset: 0x000207C4
+	private void DecreaseItemSelection()
+	{
+		this.itemSelected--;
+		if (this.itemSelected < 0)
+		{
+			this.itemSelected = 4;
+		}
+		this.itemSelect.anchoredPosition = new Vector3((float)this.itemSelectOffset[this.itemSelected], 15f, 0f); //Moves the item selector background(the red rectangle)
+		this.UpdateItemName();
+	}
 
-        }
-        itemSelect.anchoredPosition = target; // fuh this it broke like 4 times this fucking week
-    }
+	// Token: 0x06000974 RID: 2420 RVA: 0x00022425 File Offset: 0x00020825
+	private void UpdateItemSelection()
+	{
+		this.itemSelect.anchoredPosition = new Vector3((float)this.itemSelectOffset[this.itemSelected],15f, 0f); //Moves the item selector background(the red rectangle)
+		this.UpdateItemName();
+	}
 
-    private void UpdateItemSelection()
-    {
-        Vector3 targetPos = new Vector3((float)this.itemSelectOffset[this.itemSelected], -13f, 0f);
-        if (moveCoroutine != null)
-            StopCoroutine(moveCoroutine);
-        moveCoroutine = StartCoroutine(MoveItemSelector(targetPos));
-        this.UpdateItemName();
-    }
-
-    public void CollectItem(int item_ID)
-    {
-        if (this.item[0] == 0)
-        {
-            this.item[0] = item_ID; //Set the item slot to the Item_ID provided
-            this.itemSlot[0].texture = this.itemTextures[item_ID]; //Set the item slot's texture to a texture in a list of textures based on the Item_ID
-        }
-        else if (this.item[1] == 0)
-        {
-            this.item[1] = item_ID; //Set the item slot to the Item_ID provided
+	// Token: 0x06000975 RID: 2421 RVA: 0x0002245C File Offset: 0x0002085C
+	public void CollectItem(int item_ID)
+	{
+		//this.audioDevice.PlayOneShot(this.aud_ItemPickup);
+		if (this.item[0] == 0)
+		{
+			this.item[0] = item_ID; //Set the item slot to the Item_ID provided
+			this.itemSlot[0].texture = this.itemTextures[item_ID]; //Set the item slot's texture to a texture in a list of textures based on the Item_ID
+		}
+		else if (this.item[1] == 0)
+		{
+			this.item[1] = item_ID; //Set the item slot to the Item_ID provided
             this.itemSlot[1].texture = this.itemTextures[item_ID]; //Set the item slot's texture to a texture in a list of textures based on the Item_ID
         }
-        else if (this.item[2] == 0)
-        {
-            this.item[2] = item_ID; //Set the item slot to the Item_ID provided
+		else if (this.item[2] == 0)
+		{
+			this.item[2] = item_ID; //Set the item slot to the Item_ID provided
             this.itemSlot[2].texture = this.itemTextures[item_ID]; //Set the item slot's texture to a texture in a list of textures based on the Item_ID
         }
-        else if (this.item[3] == 0)
-        {
-            this.item[3] = item_ID; //Set the item slot to the Item_ID provided
+		else if (this.item[3] == 0)
+		{
+			this.item[3] = item_ID; //Set the item slot to the Item_ID provided
             this.itemSlot[3].texture = this.itemTextures[item_ID]; //Set the item slot's texture to a texture in a list of textures based on the Item_ID
         }
-        else if (this.item[4] == 0)
-        {
-            this.item[4] = item_ID; //Set the item slot to the Item_ID provided
+		else if (this.item[4] == 0)
+		{
+			this.item[4] = item_ID; //Set the item slot to the Item_ID provided
             this.itemSlot[4].texture = this.itemTextures[item_ID]; //Set the item slot's texture to a texture in a list of textures based on the Item_ID
         }
-        else if (this.item[5] == 0)
-        {
-            this.item[5] = item_ID; //Set the item slot to the Item_ID provided
-            this.itemSlot[5].texture = this.itemTextures[item_ID]; //Set the item slot's texture to a texture in a list of textures based on the Item_ID
-        }
-        else if (this.item[6] == 0)
-        {
-            this.item[6] = item_ID; //Set the item slot to the Item_ID provided
-            this.itemSlot[6].texture = this.itemTextures[item_ID]; //Set the item slot's texture to a texture in a list of textures based on the Item_ID
-        }
-        else if (this.item[7] == 0)
-        {
-            this.item[7] = item_ID; //Set the item slot to the Item_ID provided
-            this.itemSlot[7].texture = this.itemTextures[item_ID]; //Set the item slot's texture to a texture in a list of textures based on the Item_ID
-        }
-        else if (this.item[8] == 0)
-        {
-            this.item[8] = item_ID; //Set the item slot to the Item_ID provided
-            this.itemSlot[8].texture = this.itemTextures[item_ID];
-        }
-        else
-        {
-            this.item[this.itemSelected] = item_ID;
-            this.itemSlot[this.itemSelected].texture = this.itemTextures[item_ID];
-        }
-        this.UpdateItemName();
-    } //holy my vsc shows my commits
+		else //This one overwrites the currently selected slot when your inventory is full
+		{
+			this.item[this.itemSelected] = item_ID;
+			this.itemSlot[this.itemSelected].texture = this.itemTextures[item_ID];
+		}
+		this.UpdateItemName();
+	}
 
     public void UseItem()
     {
@@ -1141,5 +1088,7 @@ public class GameControllerScript : MonoBehaviour
     //rip this mod. 1.4.7 might not even come out. i have no idea to what add man, please some ideas, I NEED IDEAS PLEASE
     [Header("RUSH thingies")]
     public GameObject c4;
-    public GameObject c4soundOBJ;
+    public GameObject c4soundOBJ; 
+
+    public AudioClip aud_Scroll;
 }

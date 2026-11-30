@@ -12,7 +12,7 @@ PlayerSettings:
   targetDevice: 2
   useOnDemandResources: 0
   accelerometerFrequency: 60
-  companyName: dae (kurde/dae)
+  companyName: kurde/dae
   productName: SHaldi's Building
   defaultCursor: {fileID: 2800000, guid: e20f4fe154e958e4c8c7c754a6439ee8, type: 3}
   cursorHotspot: {x: 10, y: 2}
@@ -42,8 +42,6 @@ PlayerSettings:
   m_SplashScreenLogos:
   - logo: {fileID: 21300000, guid: f321def4416fd8949a6dfa9150b2dc9b, type: 3}
     duration: 3.59
-  - logo: {fileID: 21300000, guid: 2a2040f8f43a1444cacb5a67ac642524, type: 3}
-    duration: 3.35
   - logo: {fileID: 21300000, guid: 2aa386d867ab2ef1486fe106113c1aa3, type: 3}
     duration: 3.57
   m_VirtualRealitySplashScreen: {fileID: 2800000, guid: dcbdbf446e7190649b952da13cc16518,
@@ -148,7 +146,7 @@ PlayerSettings:
   loadStoreDebugModeEnabled: 0
   visionOSBundleVersion: 1.0
   tvOSBundleVersion: 1.0
-  bundleVersion: 1.4.9
+  bundleVersion: 1.4.10
   preloadedAssets: []
   metroInputSource: 0
   wsaTransparentSwapchain: 0
@@ -860,7 +858,7 @@ PlayerSettings:
   ps4IncludedModules: []
   ps4attribVROutputEnabled: 0
   monoEnv: 
-  splashScreenBackgroundSourceLandscape: {fileID: 21300000, guid: fd4d790bc4c910b448cd38f2c35f8c62,
+  splashScreenBackgroundSourceLandscape: {fileID: 21300000, guid: 03e78910d7b6ff210a9288dc220067ce,
     type: 3}
   splashScreenBackgroundSourcePortrait: {fileID: 0}
   blurSplashScreenBackground: 1

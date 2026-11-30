@@ -15,7 +15,8 @@ public class StartButton : MonoBehaviour
         Cas,
         DT,
         HideNSeek,
-        RUSH
+        RUSH,
+        Hard
     }
 
     public void StartGame()
@@ -51,6 +52,10 @@ public class StartButton : MonoBehaviour
         else if (this.currentMode == StartButton.Mode.RUSH) //copied from newest cs2 update, it does resemble it.
         {
             PlayerPrefs.SetString("CurrentMode", "rush");
+        }
+        else if (this.currentMode == StartButton.Mode.Hard)
+        {
+            PlayerPrefs.SetString("CurrentMode", "hard");
         }
         StartCoroutine(LoadSceneAsync("School"));
     }

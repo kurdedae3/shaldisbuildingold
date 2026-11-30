@@ -222,16 +222,29 @@ public class GameControllerScript : MonoBehaviour
             targetNotebooks = 12;
             this.notebookCount.text = this.notebooks.ToString() + "|12";
         }
+        if (this.mode == "hard")
+        {
+            targetNotebooks = 24;
+            this.notebookCount.text = this.notebooks.ToString() + "|24";
+        }
         else if (this.mode == "endless")
         {
             hasTarget = false;
             this.notebookCount.text = this.notebooks.ToString() + "|inf";
         }
-        if (hasTarget && this.notebooks >= targetNotebooks && !this.finaleMode)
+        if (hasTarget && this.notebooks >= targetNotebooks && !this.finaleMode && (this.mode == "story" || this.mode == "fast"))
         {
             this.ActivateFinaleMode();
         }
-        if (this.notebooks == 69 & this.mode == "endless") //this shit was added here when i was making 1.1 but i deleted it and put it into .txt
+        if (this.notebooks == 24 && (this.mode == "hard"))
+        {
+            this.ActivateFinaleMode();
+        }
+        if (this.notebooks == 12 && (this.mode == "hard"))
+        {
+            this.REEEEEEEEEEEPEAtHardMode();
+        }
+        if (this.notebooks == 69 && this.mode == "endless") //this shit was added here when i was making 1.1 but i deleted it and put it into .txt
         {
             this.baldi.SetActive(false);
             this.principal.SetActive(false);
@@ -245,6 +258,13 @@ public class GameControllerScript : MonoBehaviour
         }
         
     }
+    public void REEEEEEEEEEEPEAtHardMode()
+    {
+        this.REEEEEEEEEEEPEAtHardModeText.SetActive(true);
+        this.notebooks2ndround.SetActive(true);
+        //this.audioDevice.PlayOneShot(this.aud_again);
+    }
+
 
     public void CollectNotebook()
     {
@@ -312,7 +332,7 @@ public class GameControllerScript : MonoBehaviour
             this.baldiTutor.SetActive(false);
             this.baldi.SetActive(true);
         }
-        if (this.mode == "story" || this.mode == "fast" || this.mode == "endless")
+        if (this.mode == "story" || this.mode == "fast" || this.mode == "endless" || this.mode == "hard")
         {
             this.spoopMode = true;
             this.entrance_0.Lower();
@@ -1091,4 +1111,7 @@ public class GameControllerScript : MonoBehaviour
     public GameObject c4soundOBJ; 
 
     public AudioClip aud_Scroll;
+
+    public GameObject REEEEEEEEEEEPEAtHardModeText;
+    public GameObject notebooks2ndround;
 }

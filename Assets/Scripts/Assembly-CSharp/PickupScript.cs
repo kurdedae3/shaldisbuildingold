@@ -95,11 +95,6 @@ public class PickupScript : MonoBehaviour
                     raycastHit.transform.gameObject.SetActive(false);
                     this.cs.AddCurrencyDollar();
                 }
-				else if (raycastHit.transform.name == "PLN" & Vector3.Distance(this.player.position, base.transform.position) < 10f)
-                {
-                    raycastHit.transform.gameObject.SetActive(false);
-                    this.cs.AddCurrencyPolishZloty();
-                }
             }
 		}
 	}

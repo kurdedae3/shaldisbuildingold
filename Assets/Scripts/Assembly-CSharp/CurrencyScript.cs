@@ -56,6 +56,15 @@ public class CurrencyScript : MonoBehaviour
                         this.gc.CollectItem(11);
                     }
                 }
+                else if (raycastHit3.collider.name == "RandomItemMachine" & Vector3.Distance(this.playerTransform.position, raycastHit3.transform.position) <= 10f)
+				{
+                    if (Input.GetMouseButtonDown(0))
+                    {
+                        this.Money -= 0.25;
+						this.gc.CollectItem(UnityEngine.Random.Range(0, 16));
+                    }
+						
+				}
             }
         }
     }
@@ -65,10 +74,6 @@ public class CurrencyScript : MonoBehaviour
         Money = Money + 0.25;
     }
     public void AddCurrencyDollar()
-    {
-        Money = Money + 1.00;
-    }
-    public void AddCurrencyPolishZloty()
     {
         Money = Money + 1.00;
     }

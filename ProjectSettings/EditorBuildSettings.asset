@@ -20,7 +20,7 @@ EditorBuildSettings:
   - enabled: 0
     path: Assets/Scene/Scenes/FastMode08.unity
     guid: d958ad4d23fea274aaa4528bc1ca2a99
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scene/Scenes/Betamap.unity
     guid: 97c2e9649615c3d4386b79c6ffb52f4c
   - enabled: 1

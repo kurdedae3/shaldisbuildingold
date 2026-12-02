@@ -28,7 +28,7 @@ public class GameControllerScript : MonoBehaviour
         {
             this.baldiScrpt.endless = true;
         }
-        if (this.mode == "fast")
+        else if (this.mode == "fast")
         {
             player.walkSpeed *= 2;
             player.runSpeed *= 2;
@@ -42,14 +42,24 @@ public class GameControllerScript : MonoBehaviour
             RenderSettings.fog = true;
             RenderSettings.fogColor = Color.gray;
         }
-        else if (this.mode == "hns")
+        else if (this.mode == "hard")
         {
-            //this.HideNSeekStuff.SetActive(true); too fucking lazy to add, early 1.5 Betas had this mode
+            baldiScrpt.speed *= 2;   
         }
-        else if (this.mode == "rush")
+        else if (this.mode == "hardlazy")
+        {
+            baldiScrpt.speed *= 2;
+            this.another12books.SetActive(true);
+        }
+        /*else if (this.mode == "dt")
+        {
+            //this.cralditutor.SetActive(true);
+            //this.doubletroublethings.SetActive(true);
+        }*/
+        /*else if (this.mode == "rush")
         {
             
-        }
+        }*/
         /*if (this.mode == "dt") //nope, its gettin added in remade version but aint no way that here
         {
             this.cralditutor.SetActive(true);
@@ -235,15 +245,17 @@ public class GameControllerScript : MonoBehaviour
         else if (hasTarget && this.notebooks >= targetNotebooks && !this.finaleMode && (this.mode == "story" || this.mode == "fast"))
         {
             this.ActivateFinaleMode();
+            this.escapeMusic.Play();
         }
         else if (this.notebooks == 12 && this.mode == "hard")
         {
             this.REEEEEEEEEEEPEAtHardMode();
             this.notebooks2ndround.SetActive(true);
         }
-        else if (this.notebooks == 24 && (this.mode == "hard"))
+        else if (this.notebooks == 24 && (this.mode == "hard" || this.mode == "hardlazy"))
         {
             this.ActivateFinaleMode();
+            this.escapeMusic.Play();
         }
         else if (this.notebooks == 69 && this.mode == "endless") //this shit was added here when i was making 1.1 but i deleted it and put it into .txt
         {
@@ -1062,6 +1074,7 @@ public class GameControllerScript : MonoBehaviour
 
 	// Token: 0x04000639 RID: 1593
 	public AudioSource learnMusic;
+    public AudioSource escapeMusic;
 
     // Token: 0x04000640 RID: 1594
     public PlayerScript Player;
@@ -1115,4 +1128,5 @@ public class GameControllerScript : MonoBehaviour
 
     public GameObject REEEEEEEEEEEPEAtHardModeText;
     public GameObject notebooks2ndround;
+    public GameObject another12books;
 }

@@ -412101,7 +412101,7 @@ MonoBehaviour:
   gottaSweep: {fileID: 3915}
   bully: {fileID: 5016}
   firstPrize: {fileID: 4258}
-  TestEnemy: {fileID: 0}
+  TestEnemy: {fileID: 509817641}
   firstPrizeScript: {fileID: 21455}
   quarter: {fileID: 4413}
   tutorBaldi: {fileID: 138424137}
@@ -412190,10 +412190,10 @@ MonoBehaviour:
   aud_Spray: {fileID: 8300000, guid: f3cc7d07867fb7043a9baa417671b876, type: 3}
   aud_buzz: {fileID: 8300000, guid: 5e6344f38083a114db43d9e21213dfdf, type: 3}
   aud_Hang: {fileID: 8300000, guid: 1ff3fd95ebe94074b8ce50160e599f7b, type: 3}
-  aud_MachineQuiet: {fileID: 0}
-  aud_MachineStart: {fileID: 0}
-  aud_MachineRev: {fileID: 0}
-  aud_MachineLoop: {fileID: 0}
+  aud_MachineQuiet: {fileID: 8300000, guid: 6a96f86bffb774442970da33fd929c06, type: 3}
+  aud_MachineStart: {fileID: 8300000, guid: 6a96f86bffb774442970da33fd929c06, type: 3}
+  aud_MachineRev: {fileID: 8300000, guid: 6a96f86bffb774442970da33fd929c06, type: 3}
+  aud_MachineLoop: {fileID: 8300000, guid: 6a96f86bffb774442970da33fd929c06, type: 3}
   aud_Switch: {fileID: 8300000, guid: cf80a140457f5344abf8e1094218e414, type: 3}
   schoolMusic: {fileID: 20467}
   learnMusic: {fileID: 20490}
@@ -412202,26 +412202,26 @@ MonoBehaviour:
   aud_Snif: {fileID: 8300000, guid: f26af4807ba3dcd458cde466f9e6f4c8, type: 3}
   SchoolhouseEscape: {fileID: 8300000, guid: 5e58b82da4248794c91212ff5f3c5fff, type: 3}
   aud_escapesomg: {fileID: 8300000, guid: 5e58b82da4248794c91212ff5f3c5fff, type: 3}
-  aud_Shot: {fileID: 8300000, guid: 0eaea92e5c1a8224887b69b51bd4e5f4, type: 3}
+  aud_Shot: {fileID: 8300000, guid: 29ef99924d409394084ea02a014fbd0e, type: 3}
   aud_bobnothappy: {fileID: 0}
-  versusbarwiths: {fileID: 0}
-  versusbar: {fileID: 0}
+  versusbarwiths: {fileID: 509817641}
+  versusbar: {fileID: 509817641}
   ExitText: {fileID: 4457672232445434601}
   nottbok: {fileID: 3237368482365053097}
-  Phone: {fileID: 0}
-  Timer: {fileID: 0}
+  Phone: {fileID: 1814144141}
+  Timer: {fileID: 509817641}
   bsodaAmount: 0
-  shaldinottoohappy: {fileID: 0}
+  shaldinottoohappy: {fileID: 509817641}
   efect: {fileID: 0}
   spookySkyboxMaterial: {fileID: 2100000, guid: 470fdf1b5a71cce4fae87fe1731bdab6,
     type: 2}
-  whythefuckdidyoucollect69notebooks: {fileID: 0}
-  c4: {fileID: 0}
-  c4soundOBJ: {fileID: 0}
+  whythefuckdidyoucollect69notebooks: {fileID: 509817641}
+  c4: {fileID: 509817641}
+  c4soundOBJ: {fileID: 509817641}
   aud_Scroll: {fileID: 8300000, guid: 06c1f45021a57bdec958db13413a88f2, type: 3}
-  REEEEEEEEEEEPEAtHardModeText: {fileID: 0}
-  notebooks2ndround: {fileID: 1813125644}
-  another12books: {fileID: 1813125644}
+  REEEEEEEEEEEPEAtHardModeText: {fileID: 509817641}
+  notebooks2ndround: {fileID: 353532317}
+  another12books: {fileID: 353532317}
 --- !u!114 &21219
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -486631,6 +486631,37 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 509794711}
   m_Mesh: {fileID: 10206, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &509817641
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 509817642}
+  m_Layer: 0
+  m_Name: GameObject (1)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &509817642
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 509817641}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 531.9261, y: 281.22275, z: 169.49785}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &510692569
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -538436,7 +538467,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 0, g: 0, b: 0, a: 0.011764706}
+  m_Color: {r: 0, g: 0, b: 0, a: 0}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -547567,7 +547598,6 @@ GameObject:
   m_Component:
   - component: {fileID: 943446754}
   - component: {fileID: 943446756}
-  - component: {fileID: 943446755}
   m_Layer: 9
   m_Name: MiniMapCam
   m_TagString: Untagged
@@ -547594,14 +547624,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 32.5}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!81 &943446755
-AudioListener:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 943446753}
-  m_Enabled: 1
 --- !u!20 &943446756
 Camera:
   m_ObjectHideFlags: 0
@@ -584660,7 +584682,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 0, g: 0, b: 0, a: 0.011764706}
+  m_Color: {r: 0, g: 0, b: 0, a: 0}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -655763,7 +655785,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: ye you gonna fight me
+  m_text: A
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 21749360ea10093439a1f9266c91c718, type: 2}
   m_sharedMaterial: {fileID: 2100000, guid: 9ea8bb120e8a8ba4aa942913babb2161, type: 2}
@@ -655790,7 +655812,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 18
+  m_fontSize: 54.15
   m_fontSizeBase: 36
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -671189,7 +671211,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 0, g: 0, b: 0, a: 0.011764706}
+  m_Color: {r: 0, g: 0, b: 0, a: 0}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -675175,7 +675197,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 0, g: 0, b: 0, a: 0.011764706}
+  m_Color: {r: 0, g: 0, b: 0, a: 0}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -986260,7 +986282,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 0, g: 0, b: 0, a: 0.019607844}
+  m_Color: {r: 0, g: 0, b: 0, a: 0}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -1230257,3 +1230279,4 @@ SceneRoots:
   - {fileID: 1755750885}
   - {fileID: 353532318}
   - {fileID: 1813125645}
+  - {fileID: 509817642}

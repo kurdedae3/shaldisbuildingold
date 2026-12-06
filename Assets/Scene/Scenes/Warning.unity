@@ -177,7 +177,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!1 &12
 GameObject:
   m_ObjectHideFlags: 0
@@ -251,15 +251,20 @@ MonoBehaviour:
       m_Calls: []
   m_text: 'Warining
 
-    hi, so, heres 1.5, also it aint like big, but it does add
-    some thing that was obliterated like many versions ago, expect a bug fix to come,
-    and yes the remake is still being made, anyways, maybe i will add sum stuff,
-    idk, we will see, (it adds, the building escape music, minimap, health system
-    that was ported from remake, and its just basicly same player script, and in
-    main meny youll see a hard mode, dont play it, its broken asfuck, nothing works,
-    its a WIP,
 
-    GLHF :3
+
+    meow
+
+
+    nya
+
+
+    :3
+
+
+    im gay (im not im pangender
+    and pansexual)
+
 
     Press ANYTHING to Continue'
   m_isRightToLeft: 0
@@ -288,7 +293,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 31.7
+  m_fontSize: 29.05
   m_fontSizeBase: 29
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -11015,7 +11020,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &1398508483
 RectTransform:
   m_ObjectHideFlags: 0

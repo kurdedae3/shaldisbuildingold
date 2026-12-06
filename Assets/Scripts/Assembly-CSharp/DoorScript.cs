@@ -70,10 +70,10 @@ public class DoorScript : MonoBehaviour
 		this.inside.material = this.open; //Change one side of the door to the open material
 		this.outside.material = this.open; //Change the other side of the door to the open material
         this.openTime = 3f; //Set the open time to 3 seconds
-        if (Input.GetMouseButtonDown(0))
-        {
-            this.hands.Play("Hand_Open");
-        }
+        //if (Input.GetMouseButtonDown(0))
+        //{
+        //    //this.hands.Play("Hand_Open");
+        //}
     }
 
 	// Token: 0x0600093D RID: 2365 RVA: 0x000213E2 File Offset: 0x0001F7E2

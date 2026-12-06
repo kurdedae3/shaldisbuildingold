@@ -62,10 +62,6 @@ public class StartButton : MonoBehaviour
         {
             PlayerPrefs.SetString("CurrentMode", "hardlazy");
         }
-        else
-        {
-            PlayerPrefs.SetString("CurrentMode", "story");
-        }
         StartCoroutine(LoadSceneAsync("School"));
     }
 

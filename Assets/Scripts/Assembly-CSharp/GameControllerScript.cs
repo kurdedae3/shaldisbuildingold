@@ -34,14 +34,14 @@ public class GameControllerScript : MonoBehaviour
             player.runSpeed *= 2;
             baldiScrpt.speed *= 2;
         }
-        else if (this.mode == "casmode")
+        /*else if (this.mode == "casmode")
         {
             this.shaldinottoohappy.SetActive(true);
             RenderSettings.skybox = spookySkyboxMaterial;
             RenderSettings.ambientMode = UnityEngine.Rendering.AmbientMode.Skybox;
             RenderSettings.fog = true;
             RenderSettings.fogColor = Color.gray;
-        }
+        }*/
         else if (this.mode == "hard")
         {
             baldiScrpt.speed *= 2;   
@@ -167,7 +167,7 @@ public class GameControllerScript : MonoBehaviour
         {
             this.warning.SetActive(false); //Set the warning text to be invisible
         }
-        if (this.player.stamina < 0f)
+        if (this.player.stamina < 0f) //pizdec
         {
             this.warning.SetActive(true);
             this.warning.GetComponent<TMPro.TMP_Text>().text = "0%";
@@ -220,6 +220,26 @@ public class GameControllerScript : MonoBehaviour
             this.audioDevice.clip = this.aud_MachineLoop;
             this.audioDevice.loop = true;
             this.audioDevice.Play();
+        }
+        this.fuckyou();
+        this.checkforshitagain();
+        this.UpdateNotebookCount();
+    }
+
+    private void fuckyou()
+    {
+        if (this.mode == "hardlazy" || this.mode == "hard" && this.notebooks == 12 && !this.finaleMode)
+        {
+            //this.REEEEEEEEEEEPEAtHardMode();
+            this.notebooks2ndround.SetActive(true);
+        }
+    }
+
+    private void checkforshitagain() //this checks norebooks, WHY, cuz i have enough of fucking with this code, KURWAAAAAAAAAAAAAAAAAAAAA
+    {
+        if (this.mode == "hardlazy" || this.mode == "hard" && this.notebooks == 24 && !this.finaleMode)
+        {
+            this.ActivateFinaleMode();
         }
     }
 
@@ -345,7 +365,7 @@ public class GameControllerScript : MonoBehaviour
             this.baldiTutor.SetActive(false);
             this.baldi.SetActive(true);
         }
-        if (this.mode == "story" || this.mode == "fast" || this.mode == "endless" || this.mode == "hard")
+        if (this.mode == "story" || this.mode == "fast" || this.mode == "endless")
         {
             this.spoopMode = true;
             this.entrance_0.Lower();
@@ -365,7 +385,29 @@ public class GameControllerScript : MonoBehaviour
             this.schoolMusic.Stop();
             if (this.finaleMode) return;
         }
-        if (this.mode == "rush") //totaly didnt stole this one from new cs2 udapte YEAH TOTALY NOT.
+        if (this.mode == "hard" || this.mode == "hardlazy")
+        {
+            this.spoopMode = true;
+            this.entrance_0.Lower();
+            this.entrance_1.Lower();
+            this.entrance_2.Lower();
+            this.entrance_3.Lower();
+            this.baldiTutor.SetActive(false);
+            this.baldi.SetActive(true);
+            //this.principal.SetActive(true);
+            this.principalH.SetActive(true);
+            this.crafters.SetActive(true);
+            //this.playtime.SetActive(true);
+            this.playtimeH.SetActive(true);
+            this.gottaSweep.SetActive(true);
+            this.bully.SetActive(true);
+            //this.firstPrize.SetActive(true);
+            this.firstPrizeH.SetActive(true);
+            this.audioDevice.PlayOneShot(this.aud_Hang);
+            this.learnMusic.Stop();
+            this.schoolMusic.Stop();
+        }
+        if (this.mode == "rush") 
         {
             this.spoopMode = true;
             this.entrance_0.Lower();
@@ -1129,4 +1171,8 @@ public class GameControllerScript : MonoBehaviour
     public GameObject REEEEEEEEEEEPEAtHardModeText;
     public GameObject notebooks2ndround;
     public GameObject another12books;
+
+    public GameObject playtimeH;
+    public GameObject principalH;
+    public GameObject firstPrizeH;
 }

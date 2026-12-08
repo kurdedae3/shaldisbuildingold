@@ -17,7 +17,8 @@ public class StartButton : MonoBehaviour
         HideNSeek,
         RUSH,
         Hard,
-        HardLazy
+        HardLazy,
+        Random,
     }
 
     public void StartGame()
@@ -61,6 +62,10 @@ public class StartButton : MonoBehaviour
         else if (this.currentMode == StartButton.Mode.HardLazy)
         {
             PlayerPrefs.SetString("CurrentMode", "hardlazy");
+        }
+        else if (this.currentMode == StartButton.Mode.Random)
+        {
+            PlayerPrefs.SetString("CurrentMode", "random");
         }
         StartCoroutine(LoadSceneAsync("School"));
     }

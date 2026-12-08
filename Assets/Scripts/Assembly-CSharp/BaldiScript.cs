@@ -53,7 +53,7 @@ public class BaldiScript : MonoBehaviour
 		{
 			if (this.timeToAnger > 0f) //Decrease the timeToAnger
 			{
-				this.timeToAnger -= 1f * Time.deltaTime;
+				this.timeToAnger -= UnityEngine.Random.Range(1, 3) * Time.deltaTime;
 			}
 			else
 			{
@@ -113,7 +113,7 @@ public class BaldiScript : MonoBehaviour
 		{
 			this.Wander();
 		}
-		this.moveFrames = 10f;
+		this.moveFrames = UnityEngine.Random.Range(9, 11);
 		this.timeToMove = this.baldiWait - this.baldiTempAnger;
 		this.previous = base.transform.position; // Set previous to Baldi's current location
 		this.baldiAudio.PlayOneShot(this.slap); //Play the slap sound

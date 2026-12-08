@@ -51,6 +51,10 @@ public class GameControllerScript : MonoBehaviour
             baldiScrpt.speed *= 2;
             this.another12books.SetActive(true);
         }
+        else if (this.mode == "random")
+        {
+            //idk
+        }
         /*else if (this.mode == "dt")
         {
             //this.cralditutor.SetActive(true);
@@ -223,7 +227,6 @@ public class GameControllerScript : MonoBehaviour
         }
         this.fuckyou();
         this.checkforshitagain();
-        this.UpdateNotebookCount();
     }
 
     private void fuckyou()
@@ -233,15 +236,21 @@ public class GameControllerScript : MonoBehaviour
             //this.REEEEEEEEEEEPEAtHardMode();
             this.notebooks2ndround.SetActive(true);
         }
-    }
-
-    private void checkforshitagain() //this checks norebooks, WHY, cuz i have enough of fucking with this code, KURWAAAAAAAAAAAAAAAAAAAAA
-    {
-        if (this.mode == "hardlazy" || this.mode == "hard" && this.notebooks == 24 && !this.finaleMode)
+        else if (this.mode == "random" && this.notebooks >= this.targetNotebooks && !this.finaleMode)
         {
             this.ActivateFinaleMode();
         }
     }
+
+    private void checkforshitagain() //this checks norebooks, WHY, cuz i have enough of fucking with this code, KURWAAAAAAAAAAAAAAAAAAAAA
+    {
+        if (this.mode == "hardlazy" || this.mode == "hard" && this.notebooks <= 24 && !this.finaleMode)
+        {
+            this.ActivateFinaleMode();
+        }
+    }
+
+    //random notebook mode soon
 
     private void UpdateNotebookCount()
     {
@@ -262,6 +271,15 @@ public class GameControllerScript : MonoBehaviour
             hasTarget = false;
             this.notebookCount.text = this.notebooks.ToString() + "|inf";
         }
+        else if (this.mode == "random")
+        {
+            if (!this.rolledRandom)
+            {
+                this.targetNotebooks = UnityEngine.Random.Range(4, 12);
+                this.rolledRandom = true;
+            }
+            this.notebookCount.text = this.notebooks.ToString() + "|" + this.targetNotebooks.ToString();
+        }
         else if (hasTarget && this.notebooks >= targetNotebooks && !this.finaleMode && (this.mode == "story" || this.mode == "fast"))
         {
             this.ActivateFinaleMode();
@@ -277,7 +295,7 @@ public class GameControllerScript : MonoBehaviour
             this.ActivateFinaleMode();
             this.escapeMusic.Play();
         }
-        else if (this.notebooks == 69 && this.mode == "endless") //this shit was added here when i was making 1.1 but i deleted it and put it into .txt
+        else if (this.notebooks == 69 || this.notebooks == 67 || this.notebooks == 420 && this.mode == "endless") //this shit was added here when i was making 1.1 but i deleted it and put it into .txt
         {
             this.baldi.SetActive(false);
             this.principal.SetActive(false);
@@ -365,7 +383,7 @@ public class GameControllerScript : MonoBehaviour
             this.baldiTutor.SetActive(false);
             this.baldi.SetActive(true);
         }
-        if (this.mode == "story" || this.mode == "fast" || this.mode == "endless")
+        if (this.mode == "story" || this.mode == "fast" || this.mode == "endless" || this.mode == "random")
         {
             this.spoopMode = true;
             this.entrance_0.Lower();
@@ -574,6 +592,7 @@ public class GameControllerScript : MonoBehaviour
         {
             if (this.item[this.itemSelected] == 1)
             {
+                this.player.health+=UnityEngine.Random.Range(9, 24); //im dumb, im really fucking dumb
                 this.player.stamina = this.player.maxStamina * 2f;
                 this.ResetItem();
             }
@@ -690,11 +709,12 @@ public class GameControllerScript : MonoBehaviour
             {
                 this.ResetItem();
                 base.StartCoroutine(Speed());
-                Player.walkSpeed *= 2;
-                Player.runSpeed *= 2;
+                Player.walkSpeed *= UnityEngine.Random.Range(2, 4);
+                Player.runSpeed *= UnityEngine.Random.Range(2, 3);
                 this.audioDevice.PlayOneShot(this.aud_Snif);
                 this.player.stamina = this.player.maxStamina * 4f;
                 this.efect.SetActive(true);
+                this.player.health+=UnityEngine.Random.Range(5, 9); //im dumb, im really fucking dumb
             }
             else if (this.item[this.itemSelected] == 12) //i can take a picture wtih giannt samsung phone,giant samsung phone is also tiny kia car
             {
@@ -763,7 +783,7 @@ public class GameControllerScript : MonoBehaviour
     //and yes ari, craldi scripts are stil in this mother fuckin mod
     public IEnumerator Speed()
     {
-        yield return new WaitForSeconds(100); //from a random tutorial....
+        yield return new WaitForSeconds(UnityEngine.Random.Range(60, 240)); //from a random tutorial....
         Player.walkSpeed = 18;
         Player.runSpeed = 24;
     }
@@ -1175,4 +1195,6 @@ public class GameControllerScript : MonoBehaviour
     public GameObject playtimeH;
     public GameObject principalH;
     public GameObject firstPrizeH;
+    private int targetNotebooks = 12;
+    private bool rolledRandom = false;
 }

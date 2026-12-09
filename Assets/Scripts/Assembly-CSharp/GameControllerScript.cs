@@ -33,6 +33,7 @@ public class GameControllerScript : MonoBehaviour
             player.walkSpeed *= 2;
             player.runSpeed *= 2;
             baldiScrpt.speed *= 2;
+            //this.baldiScrpt.endless = true;
         }
         /*else if (this.mode == "casmode")
         {
@@ -44,35 +45,19 @@ public class GameControllerScript : MonoBehaviour
         }*/
         else if (this.mode == "hard")
         {
-            baldiScrpt.speed *= 2;   
+            baldiScrpt.speed *= 2;
+            this.baldiScrpt.endless = true;   
         }
-        else if (this.mode == "hardlazy")
+        /*else if (this.mode == "hardlazy")
         {
             baldiScrpt.speed *= 2;
             this.another12books.SetActive(true);
-        }
+        }*/
         else if (this.mode == "random")
         {
             //idk
+            this.Timer.SetActive(true);
         }
-        /*else if (this.mode == "dt")
-        {
-            //this.cralditutor.SetActive(true);
-            //this.doubletroublethings.SetActive(true);
-        }*/
-        /*else if (this.mode == "rush")
-        {
-            
-        }*/
-        /*if (this.mode == "dt") //nope, its gettin added in remade version but aint no way that here
-        {
-            this.cralditutor.SetActive(true);
-            this.doubletroublethings.SetActive(true);
-        }  ari will kill me if i add this mode, idk anymore man/wooman....... ari if u see this please tell me if u will kill me if i ever use beta 12 assets
-        if (this.mode == "triplequestionmark  /j")
-        {
-            //nothing im not adding triple trouble lol
-        }*/
         this.schoolMusic.Play(); //Play the school music
         this.LockMouse(); //Prevent the mouse from moving
         this.UpdateNotebookCount();
@@ -114,12 +99,10 @@ public class GameControllerScript : MonoBehaviour
             if ((Input.GetAxis("Mouse ScrollWheel") > 0f && Time.timeScale != 0f))
             {
                 this.DecreaseItemSelection();
-                this.audioDevice.PlayOneShot(this.aud_Scroll);
             }
             else if ((Input.GetAxis("Mouse ScrollWheel") < 0f && Time.timeScale != 0f))
             {
                 this.IncreaseItemSelection();
-                this.audioDevice.PlayOneShot(this.aud_Scroll);
             }
             if (Time.timeScale != 0f)
             {
@@ -128,31 +111,26 @@ public class GameControllerScript : MonoBehaviour
                 {
                     this.itemSelected = 0;
                     this.UpdateItemSelection();
-                    this.audioDevice.PlayOneShot(this.aud_Scroll);
                 }
                 else if (Input.GetKeyDown(KeyCode.Alpha2))
                 {
                     this.itemSelected = 1;
                     this.UpdateItemSelection();
-                    this.audioDevice.PlayOneShot(this.aud_Scroll);
                 }
                 else if (Input.GetKeyDown(KeyCode.Alpha3))
                 {
                     this.itemSelected = 2;
                     this.UpdateItemSelection();
-                    this.audioDevice.PlayOneShot(this.aud_Scroll);
                 }
                 else if (Input.GetKeyDown(KeyCode.Alpha4))
                 {
                     this.itemSelected = 3;
                     this.UpdateItemSelection();
-                    this.audioDevice.PlayOneShot(this.aud_Scroll);
                 }
                 else if (Input.GetKeyDown(KeyCode.Alpha5))
                 {
                     this.itemSelected = 4;
                     this.UpdateItemSelection();
-                    this.audioDevice.PlayOneShot(this.aud_Scroll);
                 }
             }
         }
@@ -171,11 +149,14 @@ public class GameControllerScript : MonoBehaviour
         {
             this.warning.SetActive(false); //Set the warning text to be invisible
         }
-        if (this.player.stamina < 0f) //pizdec
+        if (this.player.stamina < 0f) //poorly made, like my health irl
         {
             this.warning.SetActive(true);
-            this.warning.GetComponent<TMPro.TMP_Text>().text = "0%";
-            this.warning.GetComponent<TMPro.TMP_Text>().fontSize = 35;
+			this.sliderfill.GetComponent<Image>().color = Color.red;
+			this.sprintBar.GetComponent<RawImage>().color = Color.red;
+			this.warning.GetComponent<TMP_Text>().color = Color.red;
+            this.warning.GetComponent<TMPro.TMP_Text>().text = "0";
+            this.warning.GetComponent<TMPro.TMP_Text>().fontSize = 43;
         }
         else if (this.player.stamina >= 0f)
         {
@@ -187,7 +168,10 @@ public class GameControllerScript : MonoBehaviour
             this.warning.SetActive(true);
             if (num >= 1)
             {
-                this.warning.GetComponent<TMPro.TMP_Text>().text = num.ToString() + "%";
+				this.sliderfill.GetComponent<Image>().color = Color.white;
+				this.sprintBar.GetComponent<RawImage>().color = Color.white;
+				this.warning.GetComponent<TMP_Text>().color = Color.white;
+                this.warning.GetComponent<TMPro.TMP_Text>().text = num.ToString() + "";
             }
         }
         if (this.player.gameOver)
@@ -259,17 +243,17 @@ public class GameControllerScript : MonoBehaviour
         if (this.mode == "story" || this.mode == "fast" || this.mode == "dt" || this.mode == "casmode" || this.mode == "hns" || this.mode == "rush")//uhh aleast this works no
         {
             targetNotebooks = 12;
-            this.notebookCount.text = this.notebooks.ToString() + "|12";
+            this.notebookCount.text = this.notebooks.ToString() + "/12";
         }
         else if (this.mode == "hard")
         {
             targetNotebooks = 24;
-            this.notebookCount.text = this.notebooks.ToString() + "|24";
+            this.notebookCount.text = this.notebooks.ToString() + "/24";
         }
         else if (this.mode == "endless")
         {
             hasTarget = false;
-            this.notebookCount.text = this.notebooks.ToString() + "|inf";
+            this.notebookCount.text = this.notebooks.ToString() + "/inf";
         }
         else if (this.mode == "random")
         {
@@ -278,7 +262,7 @@ public class GameControllerScript : MonoBehaviour
                 this.targetNotebooks = UnityEngine.Random.Range(4, 12);
                 this.rolledRandom = true;
             }
-            this.notebookCount.text = this.notebooks.ToString() + "|" + this.targetNotebooks.ToString();
+            this.notebookCount.text = this.notebooks.ToString() + "/" + this.targetNotebooks.ToString();
         }
         else if (hasTarget && this.notebooks >= targetNotebooks && !this.finaleMode && (this.mode == "story" || this.mode == "fast"))
         {
@@ -447,7 +431,7 @@ public class GameControllerScript : MonoBehaviour
         this.entrance_3.Raise();
         this.spoopMode = true; 
         this.finaleMode = true;
-        this.Timer.SetActive(true);
+        //this.Timer.SetActive(true);
         this.audioDevice.PlayOneShot(this.aud_escapesomg);
         StartCoroutine(FlashLights());
         // RAISE THEM, fuck this bullshit
@@ -526,7 +510,7 @@ public class GameControllerScript : MonoBehaviour
 		{
 			this.itemSelected = 0;
 		}
-		this.itemSelect.anchoredPosition = new Vector3((float)this.itemSelectOffset[this.itemSelected], 15f, 0f); //Moves the item selector background(the red rectangle)
+		this.itemSelect.anchoredPosition = new Vector3((float)this.itemSelectOffset[this.itemSelected], 23f, 0f); //Moves the item selector background(the red rectangle)
 		this.UpdateItemName();
 	}
 
@@ -538,14 +522,14 @@ public class GameControllerScript : MonoBehaviour
 		{
 			this.itemSelected = 4;
 		}
-		this.itemSelect.anchoredPosition = new Vector3((float)this.itemSelectOffset[this.itemSelected], 15f, 0f); //Moves the item selector background(the red rectangle)
+		this.itemSelect.anchoredPosition = new Vector3((float)this.itemSelectOffset[this.itemSelected], 23f, 0f); //Moves the item selector background(the red rectangle)
 		this.UpdateItemName();
 	}
 
 	// Token: 0x06000974 RID: 2420 RVA: 0x00022425 File Offset: 0x00020825
 	private void UpdateItemSelection()
 	{
-		this.itemSelect.anchoredPosition = new Vector3((float)this.itemSelectOffset[this.itemSelected],15f, 0f); //Moves the item selector background(the red rectangle)
+		this.itemSelect.anchoredPosition = new Vector3((float)this.itemSelectOffset[this.itemSelected],23f, 0f); //Moves the item selector background(the red rectangle)
 		this.UpdateItemName();
 	}
 
@@ -716,12 +700,12 @@ public class GameControllerScript : MonoBehaviour
                 this.efect.SetActive(true);
                 this.player.health+=UnityEngine.Random.Range(5, 9); //im dumb, im really fucking dumb
             }
-            else if (this.item[this.itemSelected] == 12) //i can take a picture wtih giannt samsung phone,giant samsung phone is also tiny kia car
+            /*else if (this.item[this.itemSelected] == 12) //i can take a picture wtih giannt samsung phone,giant samsung phone is also tiny kia car
             {
                 this.Phone.SetActive(true);
                 this.ResetItem();
-            }
-            else if (this.item[this.itemSelected] == 13) //deleted item (the sniper)
+            }*/
+            /*else if (this.item[this.itemSelected] == 13) //deleted item (the sniper)
             {
                 Ray ray6 = Camera.main.ScreenPointToRay(new Vector3((float)(Screen.width / 2), (float)(Screen.height / 2), 0f));
                 RaycastHit raycastHit6;
@@ -732,8 +716,8 @@ public class GameControllerScript : MonoBehaviour
                     this.ResetItem();
                     this.audioDevice.PlayOneShot(this.aud_Shot);
                 }
-            }
-            else if (this.item[this.itemSelected] == 14) //Minecraft 2 real no virus free android 4.4 free robux no hack
+            }*/
+            /*else if (this.item[this.itemSelected] == 14) //Minecraft 2 real no virus free android 4.4 free robux no hack
             {
                 Ray ray6 = Camera.main.ScreenPointToRay(new Vector3((float)(Screen.width / 2), (float)(Screen.height / 2), 0f));
                 RaycastHit raycastHit6;
@@ -744,8 +728,8 @@ public class GameControllerScript : MonoBehaviour
                     this.ResetItem();
                     this.audioDevice.PlayOneShot(this.aud_Shot);
                 }
-            }
-            else if (this.item[this.itemSelected] == 15)//1 dolla dolla
+            }*/
+            else if (this.item[this.itemSelected] == 12)//1 dolla dolla
             {
                 Ray ray3 = Camera.main.ScreenPointToRay(new Vector3((float)(Screen.width / 2), (float)(Screen.height / 2), 0f));
                 RaycastHit raycastHit3;
@@ -1119,49 +1103,25 @@ public class GameControllerScript : MonoBehaviour
 	// Token: 0x04000633 RID: 1587
 	public AudioClip aud_MachineQuiet;
 
-	// Token: 0x04000634 RID: 1588
 	public AudioClip aud_MachineStart;
-
-	// Token: 0x04000635 RID: 1589
 	public AudioClip aud_MachineRev;
-
-	// Token: 0x04000636 RID: 1590
 	public AudioClip aud_MachineLoop;
-
-	// Token: 0x04000637 RID: 1591
 	public AudioClip aud_Switch;
-
-	// Token: 0x04000638 RID: 1592
 	public AudioSource schoolMusic;
-
-	// Token: 0x04000639 RID: 1593
 	public AudioSource learnMusic;
     public AudioSource escapeMusic;
-
-    // Token: 0x04000640 RID: 1594
     public PlayerScript Player;
-	
-    // Token: 0x04000641 RID: 1595
 	public AudioClip aud_Snif;
-
-    // Token: 0x04000642 RID: 1596
     public AudioClip SchoolhouseEscape; //it broke like 14 times in a row
 	public AudioClip aud_escapesomg;
 	// i want to kms
     public AudioClip aud_Shot;
-    // Token: 0x04000639 RID: 1597
     public AudioClip aud_bobnothappy;
-	// Token: 0x0400063B RID: 1598
 	public GameObject versusbarwiths;
     public GameObject versusbar;
-	// Token: 0x0400063C RID: 1599
 	public GameObject ExitText;
 	public GameObject nottbok;
-	// Token: 0x0400063D RID: 1600
 	public GameObject Phone;
-	// Token: 0x0400063E RID: 1601 
-	public GameObject Timer;
-	// Token: 0x0400063F RID: 1602
     public int bsodaAmount;
     public Coroutine moveCoroutine;
 	public GameObject shaldinottoohappy;
@@ -1182,11 +1142,10 @@ public class GameControllerScript : MonoBehaviour
     public GameObject doubletroublethings;
     public NormalBaldiMove NormalBaldiMove;*/
     //rip this mod. 1.4.7 might not even come out. i have no idea to what add man, please some ideas, I NEED IDEAS PLEASE
-    [Header("RUSH thingies")]
-    public GameObject c4;
-    public GameObject c4soundOBJ; 
-
-    public AudioClip aud_Scroll;
+    //[Header("1.7 might have this stuff idk")] //im trying to come up with ideas for 1.6, and i do have it, and its just my stupid brain just wanting to update the hud for sum reason
+    public GameObject c4;                     // i might be kinda stupid for that but alteast it doesnt looks like a 2004 game anymore
+    public GameObject c4soundOBJ;             // i mean like csgo itself is like 14 years old BUT STILL
+    public AudioClip aud_Scroll;              // i love its hud so since im a litle stealer, and a thief ITS MINE NOW MUHAHAHAHAHAHAHAHHA
 
     public GameObject REEEEEEEEEEEPEAtHardModeText;
     public GameObject notebooks2ndround;
@@ -1197,4 +1156,12 @@ public class GameControllerScript : MonoBehaviour
     public GameObject firstPrizeH;
     private int targetNotebooks = 12;
     private bool rolledRandom = false;
+	public RawImage sprintBar;
+	public Image sliderfill;
+	//public AudioClip aud_ItemPickup;
+
+	public GameObject detailtext;
+	public GameObject detailtextnoteboos;
+    public GameObject Timer;
+
 }

@@ -170,8 +170,8 @@ public class PlayerScript : MonoBehaviour
 			this.ActivateJumpRope();
 		}
 	}
-	//
-	/*private void hujhud() //this here justchanges color of the icons and text and slider when health is like (3 and below) (yay its so lowquality i can just do shit)
+	
+	private void hujhud() //this here justchanges color of the icons and text and slider when health is like (3 and below) (yay its so lowquality i can just do shit)
 	{
 		if (this.health <= 30) 
 		{
@@ -185,7 +185,7 @@ public class PlayerScript : MonoBehaviour
 			this.healthBarimg.GetComponent<RawImage>().color = Color.white;
 			this.healthtext.GetComponent<TMP_Text>().color = Color.white;
 		}
-	}*/
+	}
     
 
 	/*public IEnumerator KeepTheHudOff()
@@ -428,6 +428,6 @@ public class PlayerScript : MonoBehaviour
 	public AudioClip aud_cs_damage;
 	public GameObject fakehud;
 	public GameObject gameOverScreen;
-	//public RawImage healthBarimg;
-	//public Image sliderhealthfill; //przynajmniej cos robie (whole point of this is to be low quality)
+	public RawImage healthBarimg;
+	public Image sliderhealthfill; //przynajmniej cos robie (whole point of this is to be low quality)
 }

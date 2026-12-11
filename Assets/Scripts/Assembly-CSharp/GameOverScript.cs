@@ -24,8 +24,18 @@ public class GameOverScript : MonoBehaviour
 		}
 	}*/
 
+	public void ExitGame()
+    {
+        SceneManager.LoadScene("MainMenu");
+    }
+    public void RestartGame()
+    {
+        SceneManager.LoadScene("School");
+    }
+
+
 	// Token: 0x06000980 RID: 2432 RVA: 0x0002309C File Offset: 0x0002149C
-	private void Update()
+	/*private void Update()
 	{
 		this.delay -= 1f * Time.deltaTime;
 		if (this.delay <= 0f)
@@ -48,7 +58,7 @@ public class GameOverScript : MonoBehaviour
 				}
 			}
 		}
-	}
+	}*/
 
 	// Token: 0x0400063B RID: 1595
 	private Image image;

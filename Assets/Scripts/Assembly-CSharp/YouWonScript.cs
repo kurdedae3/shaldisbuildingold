@@ -10,6 +10,7 @@ public class YouWonScript : MonoBehaviour
 
     private void Start()
     {
+        Debug.Log("congratulations, you fucking won" + this.mode);
         this.mode = PlayerPrefs.GetString("CurrentMode");
         if (this.mode == "random")
             PlayerPrefs.SetInt("RandomMode", 1);
@@ -21,6 +22,8 @@ public class YouWonScript : MonoBehaviour
             PlayerPrefs.SetInt("BeatenAnyMode", 1);
         else if (this.mode == "fast")
             PlayerPrefs.SetInt("fasta", 1);
+        PlayerPrefs.Save();
+        Debug.Log("Achievement got:" + this.mode);
     }
 
     private void Update()

@@ -35,28 +35,20 @@ public class GameControllerScript : MonoBehaviour
             baldiScrpt.speed *= 2;
             //this.baldiScrpt.endless = true;
         }
-        /*else if (this.mode == "casmode")
-        {
-            this.shaldinottoohappy.SetActive(true);
-            RenderSettings.skybox = spookySkyboxMaterial;
-            RenderSettings.ambientMode = UnityEngine.Rendering.AmbientMode.Skybox;
-            RenderSettings.fog = true;
-            RenderSettings.fogColor = Color.gray;
-        }*/
         else if (this.mode == "hard")
         {
             baldiScrpt.speed *= 2;
             this.baldiScrpt.endless = true;   
         }
-        /*else if (this.mode == "hardlazy")
-        {
-            baldiScrpt.speed *= 2;
-            this.another12books.SetActive(true);
-        }*/
         else if (this.mode == "random")
         {
             //idk
             this.Timer.SetActive(true);
+        }
+        else if (this.mode == "speedrun")
+        {
+            this.Timer.SetActive(true);
+            this.baldiScrpt.endless = true;
         }
         this.schoolMusic.Play(); //Play the school music
         this.LockMouse(); //Prevent the mouse from moving
@@ -234,16 +226,14 @@ public class GameControllerScript : MonoBehaviour
         }
     }
 
-    //random notebook mode soon
-
     private void UpdateNotebookCount()
     {
-        int targetNotebooks = 12;
+        int targetNotebooks = 14;
         bool hasTarget = true;
         if (this.mode == "story" || this.mode == "fast" || this.mode == "dt" || this.mode == "casmode" || this.mode == "hns" || this.mode == "rush")//uhh aleast this works no
         {
-            targetNotebooks = 12;
-            this.notebookCount.text = this.notebooks.ToString() + "/12";
+            targetNotebooks = 14;
+            this.notebookCount.text = this.notebooks.ToString() + "/14";
         }
         else if (this.mode == "hard")
         {
@@ -259,7 +249,7 @@ public class GameControllerScript : MonoBehaviour
         {
             if (!this.rolledRandom)
             {
-                this.targetNotebooks = UnityEngine.Random.Range(4, 12);
+                this.targetNotebooks = UnityEngine.Random.Range(4, 14);
                 this.rolledRandom = true;
             }
             this.notebookCount.text = this.notebooks.ToString() + "/" + this.targetNotebooks.ToString();
@@ -271,7 +261,7 @@ public class GameControllerScript : MonoBehaviour
         }
         else if (this.notebooks == 12 && this.mode == "hard")
         {
-            this.REEEEEEEEEEEPEAtHardMode();
+            //this.REEEEEEEEEEEPEAtHardMode();
             this.notebooks2ndround.SetActive(true);
         }
         else if (this.notebooks == 24 && (this.mode == "hard" || this.mode == "hardlazy"))
@@ -290,16 +280,8 @@ public class GameControllerScript : MonoBehaviour
             this.firstPrize.SetActive(false);
             this.whythefuckdidyoucollect69notebooks.SetActive(false);
             PlayerPrefs.SetInt("sixninenotebook", 1);
-        }
-        
+        }   
     }
-    public void REEEEEEEEEEEPEAtHardMode()
-    {
-        this.REEEEEEEEEEEPEAtHardModeText.SetActive(true);
-        this.notebooks2ndround.SetActive(true);
-        //this.audioDevice.PlayOneShot(this.aud_again);
-    }
-
 
     public void CollectNotebook()
     {
@@ -367,7 +349,7 @@ public class GameControllerScript : MonoBehaviour
             this.baldiTutor.SetActive(false);
             this.baldi.SetActive(true);
         }
-        if (this.mode == "story" || this.mode == "fast" || this.mode == "endless" || this.mode == "random")
+        if (this.mode == "story" || this.mode == "fast" || this.mode == "endless" || this.mode == "random" || this.mode == "speedrun")
         {
             this.spoopMode = true;
             this.entrance_0.Lower();
@@ -409,32 +391,32 @@ public class GameControllerScript : MonoBehaviour
             this.learnMusic.Stop();
             this.schoolMusic.Stop();
         }
-        if (this.mode == "rush") 
-        {
-            this.spoopMode = true;
-            this.entrance_0.Lower();
-            this.entrance_1.Lower();
-            this.entrance_2.Lower();
-            this.entrance_3.Lower();
-            this.baldiTutor.SetActive(false);
-            this.baldi.SetActive(true);
-            this.learnMusic.Stop();
-            this.schoolMusic.Stop();
-        }
     }
 
     private void ActivateFinaleMode()
-    {
+    {   
         this.entrance_0.Raise();
         this.entrance_1.Raise();
         this.entrance_2.Raise();
         this.entrance_3.Raise();
         this.spoopMode = true; 
         this.finaleMode = true;
-        //this.Timer.SetActive(true);
-        this.audioDevice.PlayOneShot(this.aud_escapesomg);
-        StartCoroutine(FlashLights());
-        // RAISE THEM, fuck this bullshit
+        if (!timeout)
+        {
+            this.audioDevice.PlayOneShot(this.aud_escapesomg);
+            StartCoroutine(FlashLights());
+        }
+    }
+
+    public void ActivateTimeOut()
+    {
+        timeout = true;
+        this.timeouttimer.SetActive(true);
+        this.timeoutesc.SetActive(true);
+        RenderSettings.ambientLight = new Color(0.03f, 0.03f, 0.04f);
+        this.playerFlashLight.SetActive(true);
+        this.Timer.SetActive(false);
+        this.baldiScrpt.endless = true;
     }
 
     public void GetAngry(float value)
@@ -486,7 +468,6 @@ public class GameControllerScript : MonoBehaviour
         Color targetColor = UnityEngine.Random.ColorHSV(0f, 1f, 1f, 1f, 1f, 1f);
         float duration = 0.5f; // this will make you throw up
         float elapsed = 0f;
-
         while (true)
         {
             elapsed = 0f;
@@ -499,7 +480,7 @@ public class GameControllerScript : MonoBehaviour
                 RenderSettings.ambientLight = Color.Lerp(startColor, targetColor, elapsed / duration);
                 yield return null;
             }
-        }
+        } 
     }
 
 
@@ -861,16 +842,6 @@ public class GameControllerScript : MonoBehaviour
         }
     }
 
-    /*public void RushStuff()
-    {
-        this.c4.SetActive(true);
-    }
-
-    public void afterRUSH()
-    {
-        this.c4soundOBJ.SetActive(true);
-    }*/
-
 	public void DespawnCrafters()
 	{
 		this.crafters.SetActive(false); // idi nahui stupid sock
@@ -1042,67 +1013,26 @@ public class GameControllerScript : MonoBehaviour
 
     public int exitsToCollect = 4;
     public TMP_Text itemText;
-
-    // Token: 0x04000620 RID: 1568
     public UnityEngine.Object[] items = new UnityEngine.Object[12];
-
-	// Token: 0x04000621 RID: 1569
 	public Texture[] itemTextures = new Texture[12];
-
-	// Token: 0x04000622 RID: 1570
 	public GameObject bsodaSpray;
-
-	// Token: 0x04000623 RID: 1571
 	public GameObject alarmClock;
-
-	// Token: 0x04000624 RID: 1572
 	public TMP_Text notebookCount;
-
-	// Token: 0x04000625 RID: 1573
 	public GameObject pauseMenu;
-
-	// Token: 0x04000626 RID: 1574
 	public GameObject highScoreText;
-
-	// Token: 0x04000627 RID: 1575
 	public GameObject warning;
-
-	// Token: 0x04000628 RID: 1576
 	public GameObject reticle;
-
-	// Token: 0x04000629 RID: 1577
 	public RectTransform itemSelect;
-
-	// Token: 0x0400062A RID: 1578
 	public int[] itemSelectOffset;
-
-	// Token: 0x0400062B RID: 1579
 	public bool gamePaused;
-
-	// Token: 0x0400062C RID: 1580
 	private bool learningActive;
-
-	// Token: 0x0400062D RID: 1581
 	private float gameOverDelay;
-
-	// Token: 0x0400062E RID: 1582
 	public AudioSource audioDevice;
-
-	// Token: 0x0400062F RID: 1583
 	public AudioClip aud_Soda;
-
-	// Token: 0x04000630 RID: 1584
 	public AudioClip aud_Spray;
-
-	// Token: 0x04000631 RID: 1585
 	public AudioClip aud_buzz;
-
-	// Token: 0x04000632 RID: 1586
 	public AudioClip aud_Hang;
-
-	// Token: 0x04000633 RID: 1587
 	public AudioClip aud_MachineQuiet;
-
 	public AudioClip aud_MachineStart;
 	public AudioClip aud_MachineRev;
 	public AudioClip aud_MachineLoop;
@@ -1163,5 +1093,10 @@ public class GameControllerScript : MonoBehaviour
 	public GameObject detailtext;
 	public GameObject detailtextnoteboos;
     public GameObject Timer;
+    public GameObject timeouttimer;
+    ///public AudioClip aud_timeout;
+    public GameObject playerFlashLight;
+    public GameObject timeoutesc;
+    public bool timeout;
 
 }

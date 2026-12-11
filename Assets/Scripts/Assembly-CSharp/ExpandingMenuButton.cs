@@ -18,7 +18,6 @@ public class ExpandingMenuButton : MonoBehaviour, IPointerEnterHandler, IPointer
 
     void OnEnable()
     {
-        // Reset scale immediately when the scene starts or object enables
         if (_isInitialized)
         {
             transform.localScale = _initialScale;
@@ -38,7 +37,6 @@ public class ExpandingMenuButton : MonoBehaviour, IPointerEnterHandler, IPointer
 
     void Update()
     {
-        // Use unscaledDeltaTime so it works even if the game is paused
         transform.localScale = Vector3.Lerp(transform.localScale, _targetScale, Time.unscaledDeltaTime * animationSpeed);
     }
 
@@ -65,4 +63,4 @@ public class ExpandingMenuButton : MonoBehaviour, IPointerEnterHandler, IPointer
         else
             _targetScale = _initialScale;
     }
-}
+} //i forgor where i got thsi from

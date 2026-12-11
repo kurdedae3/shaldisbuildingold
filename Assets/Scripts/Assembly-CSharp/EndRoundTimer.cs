@@ -6,9 +6,19 @@ using UnityEngine.SceneManagement;
 
 public class EndRoundTimer : MonoBehaviour
 {
-    public float timeLeft = 75f; //casz (czas)/time
+    public float timeLeft; //casz (czas)/time
     public TMP_Text text; //https://gamebanana.com/tuts/13205
     public GameControllerScript gc;
+    public string mode;
+    public void Start()
+    {
+        this.mode = PlayerPrefs.GetString("CurrentMode");
+        if (this.mode =="random")
+            timeLeft = UnityEngine.Random.Range(37, 95);
+        else if (this.mode == "speedrun")
+            timeLeft = UnityEngine.Random.Range(80, 111);
+        
+    }
 
     void Update()
     {
@@ -16,8 +26,7 @@ public class EndRoundTimer : MonoBehaviour
         text.text = Mathf.CeilToInt(timeLeft).ToString() + "s"; //sekends
         if(timeLeft < 0)
         {
-            SceneManager.LoadScene("GameOver");
-            //if (!hasPlayed && (Input.GetKey(KeyCode.W) || Input.GetKey(KeyCode.A) || Input.GetKey(KeyCode.S) || Input.GetKey(KeyCode.D)))
+            gc.ActivateTimeOut();
         }
     }
 }

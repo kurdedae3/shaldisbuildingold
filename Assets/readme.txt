@@ -1,2 +1,4 @@
-a message from kurde (:3)
-if you have the source code and determination to fix bugs in this shit, please at leats try, and i wish for you to not kys
+message from ze "kurdae"
+mod made out of boredom, and my brain just having some weird ass moments, 
+all of stuff here is made by me, the other author that doesnt wants to be credited (a irl friend)
+and tutorials (or my ideas) 

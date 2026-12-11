@@ -18,7 +18,7 @@ public class HandControllerScript : MonoBehaviour
             this.hands.ResetTrigger("Idle"); // resets idle
             this.hands.ResetTrigger("Use");
             this.isWalking = true; // sets trigger if walking
-            this.isRunning = false;
+            //this.isRunning = false;
         }
         else
         {
@@ -27,12 +27,12 @@ public class HandControllerScript : MonoBehaviour
             this.hands.ResetTrigger("Use");
 
             this.isWalking = false; // disables boolean
-            this.isRunning = false;
+            //this.isRunning = false;
         }
     }
     public Animator hands;
     public bool isWalking;
-    public bool isRunning;
+    //public bool isRunning;
 
     // custom hand script credit to dillonleft for making original one
 

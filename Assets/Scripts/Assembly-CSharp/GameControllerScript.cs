@@ -24,6 +24,22 @@ public class GameControllerScript : MonoBehaviour
         this.cullingMask = this.camera.cullingMask;
         this.audioDevice = base.GetComponent<AudioSource>();
         this.mode = PlayerPrefs.GetString("CurrentMode");
+        if (this.mode == "story" || this.mode == "fast" || this.mode == "hard")
+        {
+            this.timerup.SetActive(true);
+        }
+        else if (this.mode == "hard")
+        {
+            this.targetNotebooks = 26;
+        }
+        else if (this.mode == "random")
+        {
+            this.targetNotebooks = UnityEngine.Random.Range(4, 14);
+        }
+        else if (this.mode == "speedrun")
+        {
+            this.targetNotebooks = 14;
+        }
         if (this.mode == "endless") //If it is endless mode
         {
             this.baldiScrpt.endless = true;
@@ -207,7 +223,7 @@ public class GameControllerScript : MonoBehaviour
 
     private void fuckyou()
     {
-        if (this.mode == "hardlazy" || this.mode == "hard" && this.notebooks == 12 && !this.finaleMode)
+        if (this.mode == "hardlazy" || this.mode == "hard" && this.notebooks == 14 && !this.finaleMode)
         {
             //this.REEEEEEEEEEEPEAtHardMode();
             this.notebooks2ndround.SetActive(true);
@@ -220,9 +236,10 @@ public class GameControllerScript : MonoBehaviour
 
     private void checkforshitagain() //this checks norebooks, WHY, cuz i have enough of fucking with this code, KURWAAAAAAAAAAAAAAAAAAAAA
     {
-        if (this.mode == "hardlazy" || this.mode == "hard" && this.notebooks <= 24 && !this.finaleMode)
+        if (this.mode == "hardlazy" || this.mode == "hard" && this.notebooks <= 26 && !this.finaleMode && this.exitsReached == 3)
         {
             this.ActivateFinaleMode();
+            PlayerPrefs.SetInt("HardModeBeat", 1);
         }
     }
 
@@ -230,15 +247,16 @@ public class GameControllerScript : MonoBehaviour
     {
         int targetNotebooks = 14;
         bool hasTarget = true;
-        if (this.mode == "story" || this.mode == "fast" || this.mode == "dt" || this.mode == "casmode" || this.mode == "hns" || this.mode == "rush")//uhh aleast this works no
+        if (this.mode == "story" || this.mode == "fast" || this.mode == "dt" || this.mode == "casmode" || this.mode == "hns" || this.mode == "rush" && this.exitsReached == 3)//uhh aleast this works no
         {
             targetNotebooks = 14;
             this.notebookCount.text = this.notebooks.ToString() + "/14";
+            PlayerPrefs.SetInt("BeatenAnyMode", 1);
         }
         else if (this.mode == "hard")
         {
-            targetNotebooks = 24;
-            this.notebookCount.text = this.notebooks.ToString() + "/24";
+            targetNotebooks = 26;
+            this.notebookCount.text = this.notebooks.ToString() + "/26";
         }
         else if (this.mode == "endless")
         {
@@ -259,17 +277,17 @@ public class GameControllerScript : MonoBehaviour
             this.ActivateFinaleMode();
             this.escapeMusic.Play();
         }
-        else if (this.notebooks == 12 && this.mode == "hard")
+        else if (this.notebooks == 14 && this.mode == "hard")
         {
             //this.REEEEEEEEEEEPEAtHardMode();
             this.notebooks2ndround.SetActive(true);
         }
-        else if (this.notebooks == 24 && (this.mode == "hard" || this.mode == "hardlazy"))
+        else if (this.notebooks == 26 && (this.mode == "hard" || this.mode == "hardlazy"))
         {
             this.ActivateFinaleMode();
             this.escapeMusic.Play();
         }
-        else if (this.notebooks == 69 || this.notebooks == 67 || this.notebooks == 420 && this.mode == "endless") //this shit was added here when i was making 1.1 but i deleted it and put it into .txt
+        /*else if (this.notebooks == 69 || this.notebooks == 67 || this.notebooks == 420 && this.mode == "endless") //this shit was added here when i was making 1.1 but i deleted it and put it into .txt
         {
             this.baldi.SetActive(false);
             this.principal.SetActive(false);
@@ -280,7 +298,7 @@ public class GameControllerScript : MonoBehaviour
             this.firstPrize.SetActive(false);
             this.whythefuckdidyoucollect69notebooks.SetActive(false);
             PlayerPrefs.SetInt("sixninenotebook", 1);
-        }   
+        }*/
     }
 
     public void CollectNotebook()
@@ -405,6 +423,14 @@ public class GameControllerScript : MonoBehaviour
         {
             this.audioDevice.PlayOneShot(this.aud_escapesomg);
             StartCoroutine(FlashLights());
+        }
+        else if (this.mode == "random")
+        {
+            //PlayerPrefs.SetInt("RandomMode", 1);
+        }
+        else if (this.mode == "speedrun")
+        {
+            //PlayerPrefs.SetInt("beatspeedrun", 1);
         }
     }
 
@@ -1097,6 +1123,7 @@ public class GameControllerScript : MonoBehaviour
     ///public AudioClip aud_timeout;
     public GameObject playerFlashLight;
     public GameObject timeoutesc;
+    public GameObject timerup;
     public bool timeout;
 
 }

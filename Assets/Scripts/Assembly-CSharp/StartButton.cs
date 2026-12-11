@@ -19,6 +19,7 @@ public class StartButton : MonoBehaviour
         Hard,
         HardLazy,
         Random,
+        Speedrun,
     }
 
     public void StartGame()
@@ -66,6 +67,10 @@ public class StartButton : MonoBehaviour
         else if (this.currentMode == StartButton.Mode.Random)
         {
             PlayerPrefs.SetString("CurrentMode", "random");
+        }
+        else if (this.currentMode == StartButton.Mode.Speedrun)
+        {
+            PlayerPrefs.SetString("CurrentMode", "speedrun");
         }
         StartCoroutine(LoadSceneAsync("School"));
     }

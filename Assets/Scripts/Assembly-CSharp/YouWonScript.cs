@@ -5,11 +5,22 @@ using UnityEngine.SceneManagement;
 public class YouWonScript : MonoBehaviour
 {
     public bool updateExecuted = false;
-    public float delay = 10f;
+    public float delay = 100f;
+    public string mode;
 
     private void Start()
     {
-        PlayerPrefs.SetInt("BeatenAnyMode", 1);
+        this.mode = PlayerPrefs.GetString("CurrentMode");
+        if (this.mode == "random")
+            PlayerPrefs.SetInt("RandomMode", 1);
+        else if (this.mode == "speedrun")
+            PlayerPrefs.SetInt("beatspeedrun", 1);
+        else if (this.mode == "hardlazy" || this.mode == "hard")
+            PlayerPrefs.SetInt("HardModeBeat", 1);
+        else if (this.mode == "story")
+            PlayerPrefs.SetInt("BeatenAnyMode", 1);
+        else if (this.mode == "fast")
+            PlayerPrefs.SetInt("fasta", 1);
     }
 
     private void Update()

@@ -14,9 +14,11 @@ public class TimeOutTimer : MonoBehaviour
     {
         this.mode = PlayerPrefs.GetString("CurrentMode");
         if (this.mode =="random")
-            timeLeft = UnityEngine.Random.Range(20, 51);
+            timeLeft = UnityEngine.Random.Range(49, 132);
         else if (this.mode == "speedrun")
-            timeLeft = UnityEngine.Random.Range(11, 61);
+            timeLeft = UnityEngine.Random.Range(53, 158);
+        else if (this.mode == "storywithtime")
+            timeLeft = UnityEngine.Random.Range(70, 181); //just so its 169, gfunneh numbah
         
     }
 

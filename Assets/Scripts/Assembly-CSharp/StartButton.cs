@@ -11,15 +11,11 @@ public class StartButton : MonoBehaviour
         Story,
         Endless,
         Fast,
-        Training,
-        Cas,
         DT,
-        HideNSeek,
-        RUSH,
         Hard,
-        HardLazy,
         Random,
         Speedrun,
+        StorywithTimeLimit,
     }
 
     public void StartGame()
@@ -36,33 +32,13 @@ public class StartButton : MonoBehaviour
         {
             PlayerPrefs.SetString("CurrentMode", "fast");
         }
-        else if (this.currentMode == StartButton.Mode.Training)
-        {
-            PlayerPrefs.SetString("CurrentMode", "train");
-        }
-        else if (this.currentMode == StartButton.Mode.Cas)
-        {
-            PlayerPrefs.SetString("CurrentMode", "casmode");
-        }
         else if (this.currentMode == StartButton.Mode.DT)
         {
             PlayerPrefs.SetString("CurrentMode", "dt");
         }
-        else if (this.currentMode == StartButton.Mode.HideNSeek)
-        {
-            PlayerPrefs.SetString("CurrentMode", "hns");
-        }
-        else if (this.currentMode == StartButton.Mode.RUSH) //copied from newest cs2 update, it does resemble it.
-        {
-            PlayerPrefs.SetString("CurrentMode", "rush");
-        }
         else if (this.currentMode == StartButton.Mode.Hard)
         {
             PlayerPrefs.SetString("CurrentMode", "hard");
-        }
-        else if (this.currentMode == StartButton.Mode.HardLazy)
-        {
-            PlayerPrefs.SetString("CurrentMode", "hardlazy");
         }
         else if (this.currentMode == StartButton.Mode.Random)
         {
@@ -71,6 +47,10 @@ public class StartButton : MonoBehaviour
         else if (this.currentMode == StartButton.Mode.Speedrun)
         {
             PlayerPrefs.SetString("CurrentMode", "speedrun");
+        }
+        else if (this.currentMode == StartButton.Mode.StorywithTimeLimit)
+        {
+            PlayerPrefs.SetString("CurrentMode", "storywithtime");
         }
         StartCoroutine(LoadSceneAsync("School"));
     }

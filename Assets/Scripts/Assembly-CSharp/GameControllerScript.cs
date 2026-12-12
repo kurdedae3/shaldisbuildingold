@@ -28,6 +28,10 @@ public class GameControllerScript : MonoBehaviour
         {
             this.timerup.SetActive(true);
         }
+        else if (this.mode == "story")
+        {
+            this.baldiScrpt.endless = false;
+        }
         else if (this.mode == "hard")
         {
             this.targetNotebooks = 26;
@@ -54,9 +58,9 @@ public class GameControllerScript : MonoBehaviour
         else if (this.mode == "hard")
         {
             baldiScrpt.speed *= 2;
-            this.baldiScrpt.endless = true;   
+            //this.baldiScrpt.endless = true;   
         }
-        else if (this.mode == "random")
+        else if (this.mode == "random" || this.mode == "storywithtime")
         {
             //idk
             this.Timer.SetActive(true);
@@ -64,7 +68,7 @@ public class GameControllerScript : MonoBehaviour
         else if (this.mode == "speedrun")
         {
             this.Timer.SetActive(true);
-            this.baldiScrpt.endless = true;
+           //this.baldiScrpt.endless = true;
         }
         this.schoolMusic.Play(); //Play the school music
         this.LockMouse(); //Prevent the mouse from moving
@@ -219,6 +223,10 @@ public class GameControllerScript : MonoBehaviour
         }
         this.fuckyou();
         this.checkforshitagain();
+        if (timeout)
+        {
+            RenderSettings.skybox.SetFloat("_Rotation", Time.time * 10f);
+        }
     }
 
     private void fuckyou()
@@ -239,23 +247,31 @@ public class GameControllerScript : MonoBehaviour
         if (this.mode == "hardlazy" || this.mode == "hard" && this.notebooks <= 26 && !this.finaleMode && this.exitsReached == 3)
         {
             this.ActivateFinaleMode();
-            PlayerPrefs.SetInt("HardModeBeat", 1);
+            //PlayerPrefs.SetInt("HardModeBeat", 1);
         }
     }
 
-    private void UpdateNotebookCount()
+    public void checkspeed()
     {
-        int targetNotebooks = 14;
+        if (this.mode == "speedrun" && this.notebooks >= 14 && !finaleMode)
+        {
+            this.ActivateFinaleMode();
+        }
+    }
+
+    public void UpdateNotebookCount()
+    {
+        //this.targetNotebooks = 14;
         bool hasTarget = true;
-        if (this.mode == "story" || this.mode == "fast" || this.mode == "dt" || this.mode == "casmode" || this.mode == "hns" || this.mode == "rush" && this.exitsReached == 3)//uhh aleast this works no
+        if (this.mode == "story" || this.mode == "fast" || this.mode == "storywithtime" || this.mode == "speedrun")//uhh aleast this works no
         {
             targetNotebooks = 14;
             this.notebookCount.text = this.notebooks.ToString() + "/14";
-            PlayerPrefs.SetInt("BeatenAnyMode", 1);
+            //PlayerPrefs.SetInt("BeatenAnyMode", 1);
         }
         else if (this.mode == "hard")
         {
-            targetNotebooks = 26;
+            this.targetNotebooks = 26;
             this.notebookCount.text = this.notebooks.ToString() + "/26";
         }
         else if (this.mode == "endless")
@@ -271,6 +287,7 @@ public class GameControllerScript : MonoBehaviour
                 this.rolledRandom = true;
             }
             this.notebookCount.text = this.notebooks.ToString() + "/" + this.targetNotebooks.ToString();
+            return;
         }
         else if (hasTarget && this.notebooks >= targetNotebooks && !this.finaleMode && (this.mode == "story" || this.mode == "fast"))
         {
@@ -305,6 +322,7 @@ public class GameControllerScript : MonoBehaviour
     {
         this.notebooks++;
         this.UpdateNotebookCount();
+        baldiScrpt.speed += UnityEngine.Random.Range(3f, 6f);
     }
 
     public void LockMouse()
@@ -442,7 +460,11 @@ public class GameControllerScript : MonoBehaviour
         RenderSettings.ambientLight = new Color(0.03f, 0.03f, 0.04f);
         this.playerFlashLight.SetActive(true);
         this.Timer.SetActive(false);
-        this.baldiScrpt.endless = true;
+        //this.baldiScrpt.endless = true;
+        StopCoroutine(FlashLights());
+        this.audioDevice.Stop();
+        RenderSettings.skybox = TimeOutSkybox;
+        //RenderSettings.skybox.SetFloat("_Rotation", Time.time * 2f);
     }
 
     public void GetAngry(float value)
@@ -583,8 +605,8 @@ public class GameControllerScript : MonoBehaviour
         {
             if (this.item[this.itemSelected] == 1)
             {
-                this.player.health+=UnityEngine.Random.Range(9, 24); //im dumb, im really fucking dumb
-                this.player.stamina = this.player.maxStamina * 2f;
+                this.player.health+=UnityEngine.Random.Range(11, 30); //im dumb, im really fucking dumb
+                this.player.stamina = this.player.maxStamina * 4f;
                 this.ResetItem();
             }
             else if (this.item[this.itemSelected] == 2)
@@ -643,7 +665,7 @@ public class GameControllerScript : MonoBehaviour
                     else if (raycastHit3.collider.name == "RandomItemMachine" & Vector3.Distance(this.playerTransform.position, raycastHit3.transform.position) <= 10f)
 					{
 						this.ResetItem();
-						this.CollectItem(UnityEngine.Random.Range(0, 16));
+						this.CollectItem(UnityEngine.Random.Range(1, 12));
 					}
                     else if (raycastHit3.collider.name == "PayPhone" & Vector3.Distance(this.playerTransform.position, raycastHit3.transform.position) <= 10f)
                     {
@@ -700,42 +722,13 @@ public class GameControllerScript : MonoBehaviour
             {
                 this.ResetItem();
                 base.StartCoroutine(Speed());
-                Player.walkSpeed *= UnityEngine.Random.Range(2, 4);
-                Player.runSpeed *= UnityEngine.Random.Range(2, 3);
+                Player.walkSpeed *= 1.6f;
+                Player.runSpeed *= 1.58f;
                 this.audioDevice.PlayOneShot(this.aud_Snif);
                 this.player.stamina = this.player.maxStamina * 4f;
                 this.efect.SetActive(true);
                 this.player.health+=UnityEngine.Random.Range(5, 9); //im dumb, im really fucking dumb
             }
-            /*else if (this.item[this.itemSelected] == 12) //i can take a picture wtih giannt samsung phone,giant samsung phone is also tiny kia car
-            {
-                this.Phone.SetActive(true);
-                this.ResetItem();
-            }*/
-            /*else if (this.item[this.itemSelected] == 13) //deleted item (the sniper)
-            {
-                Ray ray6 = Camera.main.ScreenPointToRay(new Vector3((float)(Screen.width / 2), (float)(Screen.height / 2), 0f));
-                RaycastHit raycastHit6;
-                if (this.player.jumpRope)
-                {
-                    this.player.DeactivateJumpRope();
-                    this.playtimeScript.Disappoint();
-                    this.ResetItem();
-                    this.audioDevice.PlayOneShot(this.aud_Shot);
-                }
-            }*/
-            /*else if (this.item[this.itemSelected] == 14) //Minecraft 2 real no virus free android 4.4 free robux no hack
-            {
-                Ray ray6 = Camera.main.ScreenPointToRay(new Vector3((float)(Screen.width / 2), (float)(Screen.height / 2), 0f));
-                RaycastHit raycastHit6;
-                if (this.player.jumpRope)
-                {
-                    this.player.DeactivateJumpRope();
-                    this.playtimeScript.Disappoint();
-                    this.ResetItem();
-                    this.audioDevice.PlayOneShot(this.aud_Shot);
-                }
-            }*/
             else if (this.item[this.itemSelected] == 12)//1 dolla dolla
             {
                 Ray ray3 = Camera.main.ScreenPointToRay(new Vector3((float)(Screen.width / 2), (float)(Screen.height / 2), 0f));
@@ -765,7 +758,7 @@ public class GameControllerScript : MonoBehaviour
                     else if (raycastHit3.collider.name == "RandomItemMachine" & Vector3.Distance(this.playerTransform.position, raycastHit3.transform.position) <= 10f)
 					{
 						this.ResetItem();
-						this.CollectItem(UnityEngine.Random.Range(0, 16));
+						this.CollectItem(UnityEngine.Random.Range(1, 12));
 					}
                 }
             }
@@ -774,9 +767,9 @@ public class GameControllerScript : MonoBehaviour
     //and yes ari, craldi scripts are stil in this mother fuckin mod
     public IEnumerator Speed()
     {
-        yield return new WaitForSeconds(UnityEngine.Random.Range(60, 240)); //from a random tutorial....
-        Player.walkSpeed = 18;
-        Player.runSpeed = 24;
+        yield return new WaitForSeconds(UnityEngine.Random.Range(90, 121)); //from a random tutorial....
+        Player.walkSpeed = 16.8f;
+        Player.runSpeed = 20.69f;
     }
 
     private IEnumerator BootAnimation()
@@ -854,9 +847,6 @@ public class GameControllerScript : MonoBehaviour
 			this.gottaSweep.SetActive(false); //Turns off Gotta Sweep
 			this.bully.SetActive(false); //Turns off Bully
             this.audioDevice.PlayOneShot(this.aud_Switch, 0.8f);
-            player.walkSpeed *= 2; //did i just stole thing from SBR 
-            player.runSpeed *= 2;
-            baldiScrpt.speed *= 2;
         }
 		if (this.exitsReached == 3) //Bro why
 		{
@@ -1110,7 +1100,7 @@ public class GameControllerScript : MonoBehaviour
     public GameObject playtimeH;
     public GameObject principalH;
     public GameObject firstPrizeH;
-    private int targetNotebooks = 12;
+    public int targetNotebooks = 14;
     private bool rolledRandom = false;
 	public RawImage sprintBar;
 	public Image sliderfill;
@@ -1125,5 +1115,7 @@ public class GameControllerScript : MonoBehaviour
     public GameObject timeoutesc;
     public GameObject timerup;
     public bool timeout;
+    public Material TimeOutSkybox;
+
 
 }

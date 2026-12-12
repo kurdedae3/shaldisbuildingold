@@ -5,8 +5,10 @@ using UnityEngine.SceneManagement;
 public class YouWonScript : MonoBehaviour
 {
     public bool updateExecuted = false;
-    public float delay = 100f;
+    public float delay = 10f;
     public string mode;
+    public GameObject playerFlashLight;
+    public Material TimeOutSkybox;
 
     private void Start()
     {
@@ -26,6 +28,7 @@ public class YouWonScript : MonoBehaviour
         Debug.Log("Achievement got:" + this.mode);
     }
 
+
     private void Update()
     {
         if (!updateExecuted)
@@ -36,6 +39,13 @@ public class YouWonScript : MonoBehaviour
                 SceneManager.LoadSceneAsync("MainMenu");
                 updateExecuted = true;
             }
+        }
+        if (this.mode == "random"|| this.mode == "speedrun" || this.mode =="storywithtime")
+        {
+            RenderSettings.skybox.SetFloat("_Rotation", Time.time * 15f);
+            RenderSettings.ambientLight = new Color(0.03f, 0.03f, 0.04f);
+            this.playerFlashLight.SetActive(true);
+            RenderSettings.skybox = TimeOutSkybox;
         }
     }
 }

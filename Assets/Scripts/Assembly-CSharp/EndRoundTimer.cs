@@ -14,10 +14,11 @@ public class EndRoundTimer : MonoBehaviour
     {
         this.mode = PlayerPrefs.GetString("CurrentMode");
         if (this.mode =="random")
-            timeLeft = UnityEngine.Random.Range(37, 95);
+            timeLeft = UnityEngine.Random.Range(50, 137);
         else if (this.mode == "speedrun")
-            timeLeft = UnityEngine.Random.Range(80, 111);
-        
+            timeLeft = UnityEngine.Random.Range(90, 141);
+        else if (this.mode == "storywithtime")
+            timeLeft = 192;
     }
 
     void Update()

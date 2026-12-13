@@ -9,6 +9,8 @@ public class YouWonScript : MonoBehaviour
     public string mode;
     public GameObject playerFlashLight;
     public Material TimeOutSkybox;
+    public GameObject textgameobj;
+    public GameObject textgameobjw;
 
     private void Start()
     {
@@ -46,6 +48,8 @@ public class YouWonScript : MonoBehaviour
             RenderSettings.ambientLight = new Color(0.03f, 0.03f, 0.04f);
             this.playerFlashLight.SetActive(true);
             RenderSettings.skybox = TimeOutSkybox;
+            this.textgameobj.SetActive(true);
+            this.textgameobjw.SetActive(false);
         }
     }
 }

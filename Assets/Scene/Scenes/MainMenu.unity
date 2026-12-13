@@ -8954,7 +8954,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 218682bb1f9e1bb46b361ee21853a508, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  urlToOpen: https://discord.gg/5ubW2sUZdz
+  urlToOpen: https://discord.com/invite/ZdHZrjvhrd
 --- !u!1 &677351049
 GameObject:
   m_ObjectHideFlags: 0
@@ -10839,8 +10839,8 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 800549338}
   m_HandleRect: {fileID: 800549337}
   m_Direction: 2
-  m_Value: 1
-  m_Size: 0.5205497
+  m_Value: 1.0000001
+  m_Size: 0.5205498
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:

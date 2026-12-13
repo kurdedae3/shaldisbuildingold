@@ -1,62 +1,108 @@
-﻿using System;
-using UnityEngine;
+﻿using UnityEngine;
 
-// Token: 0x02000002 RID: 2
+[RequireComponent(typeof(SpriteRenderer))]
 public class AlarmClockScript : MonoBehaviour
 {
-	// Token: 0x06000002 RID: 2 RVA: 0x00002058 File Offset: 0x00000458
-	private void Start()
+	private void Awake()
 	{
-		this.timeLeft = 30f;
-		this.lifeSpan = 35f;
+		mainCamera = Camera.main;
 	}
 
-	// Token: 0x06000003 RID: 3 RVA: 0x00002070 File Offset: 0x00000470
+	private void Start()
+	{
+		switchDistance = 10;
+		player = FindObjectOfType<PlayerScript>().transform;
+		timeLeft = 30f;
+		lifeSpan = 35f;
+		clockSprite = GetComponent<SpriteRenderer>();
+		clockSprite.sprite = sprites[1];
+		timeSet = 1;
+	}
+
+	private void ChangeTime()
+	{
+		audioDevice.PlayOneShot(switchSound);
+		timeSet++;
+		if (timeSet > 3)
+		{
+			timeSet = 0;
+		}
+
+		timeLeft = timeSet switch
+		{
+			0 => 15f,
+			1 => 30f,
+			2 => 45f,
+			3 => 60f,
+			_ => timeLeft
+		};
+		lifeSpan = timeSet switch
+		{
+			0 => 20f,
+			1 => 35f,
+			2 => 50f,
+			3 => 65f,
+			_ => timeLeft
+		};
+		clockSprite.sprite = sprites[timeSet];
+	}
+
 	private void Update()
 	{
-		if (this.timeLeft >= 0f) //If the time is greater then 0
+		if (timeLeft >= 0f)
 		{
-			this.timeLeft -= Time.deltaTime; //Decrease the time variable
+			timeLeft -= Time.deltaTime;
 		}
-		else if (!this.rang) // If it has not been rang
+		else if (!rang)
 		{
-			this.Alarm(); // Start the alarm function
+			Alarm();
 		}
-		if (this.lifeSpan >= 0f) //If the time left in the lifespan is greater then 0
+
+		if (lifeSpan >= 0f)
 		{
-			this.lifeSpan -= Time.deltaTime; //Decrease the time variable
+			lifeSpan -= Time.deltaTime;
 		}
 		else
 		{
-			UnityEngine.Object.Destroy(base.gameObject, 0f); //Otherwise, if time is less then 0, destroy the alarm clock
+			Destroy(gameObject, 0f);
+		}
+
+		var ray = mainCamera.ScreenPointToRay(screenCenter);
+		if (Input.GetMouseButtonDown(0)
+			&& Vector3.Distance(player.position, transform.position) < switchDistance
+			&& Physics.Raycast(ray, out var raycastHit)
+			&& raycastHit.transform == transform)
+		{
+			ChangeTime();
 		}
 	}
 
-	// Token: 0x06000004 RID: 4 RVA: 0x000020EC File Offset: 0x000004EC
 	private void Alarm()
 	{
-		this.rang = true;
-		if (this.baldi.isActiveAndEnabled) this.baldi.Hear(base.transform.position, 8f); //Baldi is told to go to this location, with a priority of 10(above most sounds)
-		this.audioDevice.clip = this.ring;
-		this.audioDevice.loop = false; // Tells the audio not to loop
-		this.audioDevice.Play(); //Play the audio
+		rang = true;
+		if (baldi.isActiveAndEnabled)
+			baldi.Hear(transform.position, 10f);
+		audioDevice.clip = ring;
+		audioDevice.loop = false;
+		audioDevice.Play();
 	}
 
-	// Token: 0x04000001 RID: 1
-	public float timeLeft;
-
-	// Token: 0x04000002 RID: 2
+	[SerializeField]
+	private float timeLeft;
+	[SerializeField]
+	private Sprite[] sprites;
+	[SerializeField]
+	private AudioClip switchSound;
 	private float lifeSpan;
-
-	// Token: 0x04000003 RID: 3
 	private bool rang;
-
-	// Token: 0x04000004 RID: 4
 	public BaldiScript baldi;
-
-	// Token: 0x04000005 RID: 5
 	public AudioClip ring;
-
-	// Token: 0x04000006 RID: 6
 	public AudioSource audioDevice;
+	private int timeSet;
+	private SpriteRenderer clockSprite;
+	private float switchDistance;
+	private Transform player;
+	private Camera mainCamera;
+	private readonly Vector3 screenCenter
+		= new Vector3 (Screen.width / 2, Screen.height / 2);
 }

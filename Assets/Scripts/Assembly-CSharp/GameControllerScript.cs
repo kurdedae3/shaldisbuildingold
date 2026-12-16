@@ -12,7 +12,7 @@ public class GameControllerScript : MonoBehaviour
 {
     public GameControllerScript()
     {
-        int[] array = new int[3];
+        float[] array = new float[3];
         array[0] = -80;
         array[1] = -40;
         this.itemSelectOffset = array;
@@ -70,7 +70,6 @@ public class GameControllerScript : MonoBehaviour
             this.Timer.SetActive(true);
            //this.baldiScrpt.endless = true;
         }
-        else if (this.mode == "afterhours")
         this.schoolMusic.Play(); //Play the school music
         this.LockMouse(); //Prevent the mouse from moving
         this.UpdateNotebookCount();
@@ -223,13 +222,14 @@ public class GameControllerScript : MonoBehaviour
         }
         this.fuckyou();
         this.checkforshitagain();
+        this.checkspeed();
         if (timeout)
             RenderSettings.skybox.SetFloat("_Rotation", Time.time * 10f);
     }
 
     private void fuckyou()
     {
-        if (this.mode == "hardlazy" || this.mode == "hard" && this.notebooks == 14 && !this.finaleMode)
+        if (this.mode == "hard" && this.notebooks == 14 && !this.finaleMode)
             this.notebooks2ndround.SetActive(true);
         else if (this.mode == "random" && this.notebooks >= this.targetNotebooks && !this.finaleMode)
             this.ActivateFinaleMode();
@@ -237,7 +237,9 @@ public class GameControllerScript : MonoBehaviour
 
     private void checkforshitagain() //this checks norebooks, WHY, cuz i have enough of fucking with this code, KURWAAAAAAAAAAAAAAAAAAAAA
     {
-        if (this.mode == "hardlazy" || this.mode == "hard" && this.notebooks <= 26 && !this.finaleMode)
+        if (this.mode == "hard" && this.notebooks <= 26 && !this.finaleMode)
+            this.ActivateFinaleMode();
+        else if (this.mode == "story" && this.notebooks == 14 && !this.finaleMode)
             this.ActivateFinaleMode();
     }
 
@@ -298,6 +300,7 @@ public class GameControllerScript : MonoBehaviour
         this.notebooks++;
         this.UpdateNotebookCount();
         baldiScrpt.speed += UnityEngine.Random.Range(1.5f, 3.51f);
+        scorescript.AddScore(notebookamount);
     }
 
     public void LockMouse()
@@ -414,7 +417,10 @@ public class GameControllerScript : MonoBehaviour
         this.finaleMode = true;
         if (!timeout)
         {
-            this.audioDevice.PlayOneShot(this.aud_escapesomg);
+            if (PlayerPrefs.GetInt("Rumble") == 1)
+            {
+                this.audioDevice.PlayOneShot(this.aud_escapesomg);
+            }
             StartCoroutine(FlashLights());
         }
     }
@@ -603,6 +609,7 @@ public class GameControllerScript : MonoBehaviour
             }
             else if (this.item[this.itemSelected] == 4)
             {
+                scorescript.AddScore(bsodaAmount);
                 UnityEngine.Object.Instantiate<GameObject>(this.bsodaSpray, this.playerTransform.position, this.cameraTransform.rotation);
                 this.ResetItem();
                 this.player.ResetGuilt("drink", 1f);
@@ -1006,7 +1013,7 @@ public class GameControllerScript : MonoBehaviour
 	public GameObject warning;
 	public GameObject reticle;
 	public RectTransform itemSelect;
-	public int[] itemSelectOffset;
+	public float[] itemSelectOffset;
 	public bool gamePaused;
 	private bool learningActive;
 	private float gameOverDelay;
@@ -1035,7 +1042,7 @@ public class GameControllerScript : MonoBehaviour
 	public GameObject ExitText;
 	public GameObject nottbok;
 	public GameObject Phone;
-    public int bsodaAmount;
+    //public int bsodaAmount;
     public Coroutine moveCoroutine;
 	public GameObject shaldinottoohappy;
     public GameObject efect;
@@ -1083,6 +1090,7 @@ public class GameControllerScript : MonoBehaviour
     public GameObject timerup;
     public bool timeout;
     public Material TimeOutSkybox;
-
-
+    public ScoringScript scorescript;  
+    public int bsodaAmount;
+    public int notebookamount;
 }

@@ -177420,7 +177420,7 @@ MeshRenderer:
   m_RenderingLayerMask: 4294967295
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 65683666e2ac4cd479f3c4ad90174ae4, type: 2}
+  - {fileID: 2100000, guid: 178f988607b0b9341ab9de1f895e9b87, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -222402,7 +222402,7 @@ MeshRenderer:
   m_RenderingLayerMask: 4294967295
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 178f988607b0b9341ab9de1f895e9b87, type: 2}
+  - {fileID: 2100000, guid: 65683666e2ac4cd479f3c4ad90174ae4, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -409455,10 +409455,6 @@ MonoBehaviour:
   efect: {fileID: 247976870}
   spookySkyboxMaterial: {fileID: 2100000, guid: 470fdf1b5a71cce4fae87fe1731bdab6,
     type: 2}
-  whythefuckdidyoucollect69notebooks: {fileID: 509817641}
-  c4: {fileID: 509817641}
-  c4soundOBJ: {fileID: 509817641}
-  aud_Scroll: {fileID: 8300000, guid: 06c1f45021a57bdec958db13413a88f2, type: 3}
   REEEEEEEEEEEPEAtHardModeText: {fileID: 509817641}
   notebooks2ndround: {fileID: 353532317}
   another12books: {fileID: 353532317}
@@ -409468,6 +409464,7 @@ MonoBehaviour:
   targetNotebooks: 14
   sprintBar: {fileID: 4167862721755654078}
   sliderfill: {fileID: 6714018243049286941}
+  aud_ItemPickup: {fileID: 0}
   detailtext: {fileID: 1376135006}
   detailtextnoteboos: {fileID: 2132416159}
   Timer: {fileID: 4108618288344342169}

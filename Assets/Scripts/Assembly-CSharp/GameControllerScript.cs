@@ -24,7 +24,7 @@ public class GameControllerScript : MonoBehaviour
         this.cullingMask = this.camera.cullingMask;
         this.audioDevice = base.GetComponent<AudioSource>();
         this.mode = PlayerPrefs.GetString("CurrentMode");
-        if (this.mode == "story" || this.mode == "fast" || this.mode == "hard")
+        if (this.mode == "story" || this.mode == "fast" || this.mode == "hard" || this.mode == "endless")
         {
             this.timerup.SetActive(true);
         }
@@ -44,7 +44,7 @@ public class GameControllerScript : MonoBehaviour
         {
             this.targetNotebooks = 14;
         }
-        if (this.mode == "endless") //If it is endless mode
+        if (this.mode == "endless")
         {
             this.baldiScrpt.endless = true;
         }
@@ -53,12 +53,10 @@ public class GameControllerScript : MonoBehaviour
             player.walkSpeed *= 2;
             player.runSpeed *= 2;
             baldiScrpt.speed *= 2;
-            //this.baldiScrpt.endless = true;
         }
         else if (this.mode == "hard")
         {
-            baldiScrpt.speed *= 2;
-            //this.baldiScrpt.endless = true;   
+            baldiScrpt.speed *= 2;   
         }
         else if (this.mode == "random" || this.mode == "storywithtime")
         {
@@ -68,7 +66,10 @@ public class GameControllerScript : MonoBehaviour
         else if (this.mode == "speedrun")
         {
             this.Timer.SetActive(true);
-           //this.baldiScrpt.endless = true;
+        }
+        else if (this.mode == "ulthard")
+        {
+            // note4myself: make it hard asf, atleast try
         }
         this.schoolMusic.Play(); //Play the school music
         this.LockMouse(); //Prevent the mouse from moving
@@ -84,41 +85,24 @@ public class GameControllerScript : MonoBehaviour
             if (Input.GetButtonDown("Pause"))
             {
                 if (!this.gamePaused)
-                {
                     this.PauseGame();
-                }
                 else
-                {
                     this.UnpauseGame();
-                }
             }
             if (Input.GetKeyDown(KeyCode.Y) & this.gamePaused)
-            {
                 this.ExitGame();
-            }
             else if (Input.GetKeyDown(KeyCode.N) & this.gamePaused)
-            {
                 this.UnpauseGame();
-            }
             if (!this.gamePaused & Time.timeScale != 1f)
-            {
                 Time.timeScale = 1f;
-            }
             if (Input.GetMouseButtonDown(1) && Time.timeScale != 0f)
-            {
                 this.UseItem();
-            }
             if ((Input.GetAxis("Mouse ScrollWheel") > 0f && Time.timeScale != 0f))
-            {
                 this.DecreaseItemSelection();
-            }
             else if ((Input.GetAxis("Mouse ScrollWheel") < 0f && Time.timeScale != 0f))
-            {
                 this.IncreaseItemSelection();
-            }
             if (Time.timeScale != 0f)
             {
-
                 if (Input.GetKeyDown(KeyCode.Alpha1))
                 {
                     this.itemSelected = 0;
@@ -149,18 +133,12 @@ public class GameControllerScript : MonoBehaviour
         else
         {
             if (Time.timeScale != 0f)
-            {
                 Time.timeScale = 0f;
-            }
         }
         if (this.player.stamina < 0f & !this.warning.activeSelf)
-        {
-            this.warning.SetActive(true); //Set the warning text to be visible
-        }
+            this.warning.SetActive(true);
         else if (this.player.stamina > 0f & this.warning.activeSelf)
-        {
-            this.warning.SetActive(false); //Set the warning text to be invisible
-        }
+            this.warning.SetActive(false);
         if (this.player.stamina < 0f) //poorly made, like my health irl
         {
             this.warning.SetActive(true);
@@ -174,9 +152,7 @@ public class GameControllerScript : MonoBehaviour
         {
             int num = Mathf.RoundToInt(this.player.stamina);
             if (this.player.stamina < (float)num)
-            {
                 num--;
-            }
             this.warning.SetActive(true);
             if (num >= 1)
             {
@@ -189,9 +165,7 @@ public class GameControllerScript : MonoBehaviour
         if (this.player.gameOver)
         {
             if (this.mode == "endless" && this.notebooks > PlayerPrefs.GetInt("HighBooks") && !this.highScoreText.activeSelf)
-            {
                 this.highScoreText.SetActive(true);
-            }
             Time.timeScale = 0f;
             this.gameOverDelay -= Time.unscaledDeltaTime * 0.5f;
             this.camera.farClipPlane = this.gameOverDelay * 400f; //Set camera farClip 
@@ -205,9 +179,7 @@ public class GameControllerScript : MonoBehaviour
                 if (this.mode == "endless")
                 {
                     if (this.notebooks > PlayerPrefs.GetInt("HighBooks"))
-                    {
                         PlayerPrefs.SetInt("HighBooks", this.notebooks);
-                    }
                     PlayerPrefs.SetInt("CurrentBooks", this.notebooks);
                 }
                 Time.timeScale = 1f;
@@ -221,7 +193,7 @@ public class GameControllerScript : MonoBehaviour
             this.audioDevice.Play();
         }
         this.fuckyou();
-        this.checkforshitagain();
+        this.checkforallnotebook();
         this.checkspeed();
         if (timeout)
             RenderSettings.skybox.SetFloat("_Rotation", Time.time * 10f);
@@ -233,13 +205,14 @@ public class GameControllerScript : MonoBehaviour
             this.notebooks2ndround.SetActive(true);
         else if (this.mode == "random" && this.notebooks >= this.targetNotebooks && !this.finaleMode)
             this.ActivateFinaleMode();
-    }
+    } // yes i was too lazy to fix it so i just found a work around 
+    //huj was w dupe 
 
-    private void checkforshitagain() //this checks norebooks, WHY, cuz i have enough of fucking with this code, KURWAAAAAAAAAAAAAAAAAAAAA
+    private void checkforallnotebook() //this checks norebooks, WHY, cuz i have enough of fucking with this code, KURWAAAAAAAAAAAAAAAAAAAAA
     {
         if (this.mode == "hard" && this.notebooks <= 26 && !this.finaleMode)
             this.ActivateFinaleMode();
-        else if (this.mode == "story" && this.notebooks == 14 && !this.finaleMode)
+        else if (this.mode == "story" || this.mode == "fast" && this.notebooks == 14 && !this.finaleMode)
             this.ActivateFinaleMode();
     }
 
@@ -256,7 +229,6 @@ public class GameControllerScript : MonoBehaviour
         {
             targetNotebooks = 14;
             this.notebookCount.text = this.notebooks.ToString() + "/14";
-            //PlayerPrefs.SetInt("BeatenAnyMode", 1);
         }
         else if (this.mode == "hard")
         {
@@ -324,9 +296,7 @@ public class GameControllerScript : MonoBehaviour
     {
         if (!this.learningActive)
         {
-            {
                 this.UnlockMouse();
-            }
             Time.timeScale = 0f;
             this.gamePaused = true;
             this.pauseMenu.SetActive(true);
@@ -418,9 +388,7 @@ public class GameControllerScript : MonoBehaviour
         if (!timeout)
         {
             if (PlayerPrefs.GetInt("Rumble") == 1)
-            {
                 this.audioDevice.PlayOneShot(this.aud_escapesomg);
-            }
             StartCoroutine(FlashLights());
         }
     }
@@ -433,19 +401,15 @@ public class GameControllerScript : MonoBehaviour
         RenderSettings.ambientLight = new Color(0.03f, 0.03f, 0.04f);
         this.playerFlashLight.SetActive(true);
         this.Timer.SetActive(false);
-        //this.baldiScrpt.endless = true;
         StopCoroutine(FlashLights());
         this.audioDevice.Stop();
         RenderSettings.skybox = TimeOutSkybox;
-        //RenderSettings.skybox.SetFloat("_Rotation", Time.time * 2f);
     }
 
     public void GetAngry(float value)
     {
         if (!this.spoopMode && !this.finaleMode)
-        {
             this.ActivateSpoopMode();
-        }
         this.baldiScrpt.GetAngry(value);
     }
 
@@ -494,7 +458,6 @@ public class GameControllerScript : MonoBehaviour
             elapsed = 0f;
             startColor = RenderSettings.ambientLight;
             targetColor = UnityEngine.Random.ColorHSV(0f, 1f, 1f, 1f, 1f, 1f);
-
             while (elapsed < duration)
             {
                 elapsed += Time.deltaTime;
@@ -509,9 +472,7 @@ public class GameControllerScript : MonoBehaviour
 	{
 		this.itemSelected++;
 		if (this.itemSelected > 4)
-		{
 			this.itemSelected = 0;
-		}
 		this.itemSelect.anchoredPosition = new Vector3((float)this.itemSelectOffset[this.itemSelected], 23f, 0f); //Moves the item selector background(the red rectangle)
 		this.UpdateItemName();
 	}
@@ -521,9 +482,7 @@ public class GameControllerScript : MonoBehaviour
 	{
 		this.itemSelected--;
 		if (this.itemSelected < 0)
-		{
 			this.itemSelected = 4;
-		}
 		this.itemSelect.anchoredPosition = new Vector3((float)this.itemSelectOffset[this.itemSelected], 23f, 0f); //Moves the item selector background(the red rectangle)
 		this.UpdateItemName();
 	}
@@ -855,134 +814,47 @@ public class GameControllerScript : MonoBehaviour
             this.entrance_3.Raise();
         }
     }
-
     [Header("Main Shit")]
-
-    // Token: 0x040005F7 RID: 1527
     public CursorControllerScript cursorController;
-
-	// Token: 0x040005F8 RID: 1528
 	public PlayerScript player;
-
-	//yeah GJ achievements are too hard for me
-	//public AchievementManager maneager;
-
-	// Token: 0x040005F9 RID: 1529
 	public Transform playerTransform;
-
-	// Token: 0x040005FA RID: 1530
 	public Transform cameraTransform;
-
-	// Token: 0x040005FB RID: 1531
 	public Camera camera;
-
-	// Token: 0x040005FC RID: 1532
 	private int cullingMask;
-
-	// Token: 0x040005FD RID: 1533
 	public EntranceScript entrance_0;
-
-	// Token: 0x040005FE RID: 1534
 	public EntranceScript entrance_1;
-
-	// Token: 0x040005FF RID: 1535
 	public EntranceScript entrance_2;
-
-	// Token: 0x04000600 RID: 1536
 	public EntranceScript entrance_3;
-
-	// Token: 0x04000601 RID: 1537
-	public GameObject baldiTutor; //fuck you
-
-	// Token: 0x04000602 RID: 1538
+	public GameObject baldiTutor;
 	public GameObject baldi;
-
-    // Token: 0x04000603 RID: 1539
     public BaldiScript baldiScrpt;
-
-	// Token: 0x04000604 RID: 1540
 	public AudioClip aud_Prize;
-
-	// Token: 0x04000605 RID: 1541
 	public AudioClip aud_PrizeMobile;
-
-	// Token: 0x04000606 RID: 1542
-	public AudioClip aud_AllNotebooks;           
-	//I HATE THE HUD,I HATE IT
-
-	// Token: 0x04000607 RID: 1543
+	public AudioClip aud_AllNotebooks;
 	public GameObject principal;
-
-	// Token: 0x04000608 RID: 1544
 	public GameObject crafters;
-
-	// Token: 0x04000609 RID: 1545
 	public GameObject playtime;
-
-	// Token: 0x0400060A RID: 1546
 	public PlaytimeScript playtimeScript;
-
-	// Token: 0x0400060B RID: 1547
 	public GameObject gottaSweep;
-
-	// Token: 0x0400060C RID: 1548
 	public GameObject bully;
-
-	// Token: 0x0400060D RID: 1549
 	public GameObject firstPrize;
-
-	// Token: 0x0400060D RID: 1549
 	public GameObject TestEnemy;
-
-	// Token: 0x0400060E RID: 1550
 	public FirstPrizeScript firstPrizeScript;
-
-	// Token: 0x0400060F RID: 1551
 	public GameObject quarter;
-
-	// Token: 0x04000610 RID: 1552
 	public AudioSource tutorBaldi;
-
-	// Token: 0x04000611 RID: 1553
 	public RectTransform boots;
-
-	// Token: 0x04000612 RID: 1554
 	public string mode;
-
-	// Token: 0x04000613 RID: 1555 
 	public int notebooks;
-
-	// Token: 0x04000614 RID: 1556
 	public GameObject[] notebookPickups;
-
-	// Token: 0x04000615 RID: 1557
 	public int failedNotebooks;
-
-	// Token: 0x04000616 RID: 1558
 	public bool spoopMode;
-
-	// Token: 0x04000617 RID: 1559
 	public bool finaleMode;
-
-	// Token: 0x04000618 RID: 1560
 	public bool debugMode;
-
-	// Token: 0x04000619 RID: 1561
 	public bool mouseLocked;
-
-	// Token: 0x0400061A RID: 1562
 	public int exitsReached;
-
-	// Token: 0x0400061B RID: 1563
 	public int itemSelected;
-
-	// Token: 0x0400061C RID: 1564
 	public int[] item = new int[9];
-
-	// Token: 0x0400061D RID: 1565
 	public RawImage[] itemSlot = new RawImage[9];
-
-	// Token: 0x0400061E RID: 1566
 	public string[] itemNames = new string[] //AAAAAAAAHHHHHHHHHHHHHHH, this havent been updated since Beta 0.2.2, 
     //hello dear thing, its 1.4.7 already, 25.09.2026, note, its 30.11.2026, 1.4.9 is commin, and then prob 1.4.10, 1.4.11 AND so fucking on till my lazy ass will have an idea for 1.5 or idk
 	//why would i even update it, like really, i can just edit it in unity
@@ -1033,8 +905,7 @@ public class GameControllerScript : MonoBehaviour
     public PlayerScript Player;
 	public AudioClip aud_Snif;
     public AudioClip SchoolhouseEscape; //it broke like 14 times in a row
-	public AudioClip aud_escapesomg;
-	// i want to kms
+	public AudioClip aud_escapesomg;// i want to kms
     public AudioClip aud_Shot;
     public AudioClip aud_bobnothappy;
 	public GameObject versusbarwiths;
@@ -1046,27 +917,16 @@ public class GameControllerScript : MonoBehaviour
     public Coroutine moveCoroutine;
 	public GameObject shaldinottoohappy;
     public GameObject efect;
-    //public Animator hands; //hands got obliterated anyways
-    /*public GameObject equippingHand;
-	public GameObject handHolder;
-	public GameObject itemHolder;
-	public GameObject equippingHandpick;
-	*/
-    //KILL MEEEEEEEEEEEEEEEEEEEEEEEEEE
     public Material spookySkyboxMaterial;
-	public GameObject whythefuckdidyoucollect69notebooks;
-    //public GameObject HideNSeekStuff; //just hide n seek among us refrence stuff
+	//public GameObject whythefuckdidyoucollect69notebooks;
     /*[Header("Double Trouble")]
     public GameObject cralditutor;
     public GameObject craldi;
     public GameObject doubletroublethings;
     public NormalBaldiMove NormalBaldiMove;*/
-    //rip this mod. 1.4.7 might not even come out. i have no idea to what add man, please some ideas, I NEED IDEAS PLEASE
-    //[Header("1.7 might have this stuff idk")] //im trying to come up with ideas for 1.6, and i do have it, and its just my stupid brain just wanting to update the hud for sum reason
-    public GameObject c4;                     // i might be kinda stupid for that but alteast it doesnt looks like a 2004 game anymore
-    public GameObject c4soundOBJ;             // i mean like csgo itself is like 14 years old BUT STILL
-    public AudioClip aud_Scroll;              // i love its hud so since im a litle stealer, and a thief ITS MINE NOW MUHAHAHAHAHAHAHAHHA
-
+    //public GameObject c4;                     // i might be kinda stupid for that but alteast it doesnt looks like a 2004 game anymore
+    //public GameObject c4soundOBJ;             // i mean like csgo itself is like 14 years old BUT STILL
+    //public AudioClip aud_Scroll;              // i love its hud so since im a litle stealer, and a thief ITS MINE NOW MUHAHAHAHAHAHAHAHHA
     public GameObject REEEEEEEEEEEPEAtHardModeText;
     public GameObject notebooks2ndround;
     public GameObject another12books;
@@ -1078,8 +938,7 @@ public class GameControllerScript : MonoBehaviour
     private bool rolledRandom = false;
 	public RawImage sprintBar;
 	public Image sliderfill;
-	//public AudioClip aud_ItemPickup;
-
+	public AudioClip aud_ItemPickup;
 	public GameObject detailtext;
 	public GameObject detailtextnoteboos;
     public GameObject Timer;

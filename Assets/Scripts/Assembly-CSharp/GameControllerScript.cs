@@ -69,7 +69,7 @@ public class GameControllerScript : MonoBehaviour
         }
         else if (this.mode == "ulthard")
         {
-            // note4myself: make it hard asf, atleast try
+            RenderSettings.skybox = TimeOutSkybox;
         }
         this.schoolMusic.Play(); //Play the school music
         this.LockMouse(); //Prevent the mouse from moving
@@ -389,7 +389,6 @@ public class GameControllerScript : MonoBehaviour
         {
             if (PlayerPrefs.GetInt("Rumble") == 1)
                 this.audioDevice.PlayOneShot(this.aud_escapesomg);
-            StartCoroutine(FlashLights());
         }
     }
 
@@ -401,7 +400,6 @@ public class GameControllerScript : MonoBehaviour
         RenderSettings.ambientLight = new Color(0.03f, 0.03f, 0.04f);
         this.playerFlashLight.SetActive(true);
         this.Timer.SetActive(false);
-        StopCoroutine(FlashLights());
         this.audioDevice.Stop();
         RenderSettings.skybox = TimeOutSkybox;
     }
@@ -445,26 +443,6 @@ public class GameControllerScript : MonoBehaviour
             this.quarter.SetActive(true);
             this.tutorBaldi.PlayOneShot(this.aud_Prize);
         }
-    }
-
-    IEnumerator FlashLights()
-    {
-        Color startColor = RenderSettings.ambientLight;
-        Color targetColor = UnityEngine.Random.ColorHSV(0f, 1f, 1f, 1f, 1f, 1f);
-        float duration = 0.5f; // this will make you throw up
-        float elapsed = 0f;
-        while (true)
-        {
-            elapsed = 0f;
-            startColor = RenderSettings.ambientLight;
-            targetColor = UnityEngine.Random.ColorHSV(0f, 1f, 1f, 1f, 1f, 1f);
-            while (elapsed < duration)
-            {
-                elapsed += Time.deltaTime;
-                RenderSettings.ambientLight = Color.Lerp(startColor, targetColor, elapsed / duration);
-                yield return null;
-            }
-        } 
     }
 
 
@@ -855,22 +833,21 @@ public class GameControllerScript : MonoBehaviour
 	public int itemSelected;
 	public int[] item = new int[9];
 	public RawImage[] itemSlot = new RawImage[9];
-	public string[] itemNames = new string[] //AAAAAAAAHHHHHHHHHHHHHHH, this havent been updated since Beta 0.2.2, 
-    //hello dear thing, its 1.4.7 already, 25.09.2026, note, its 30.11.2026, 1.4.9 is commin, and then prob 1.4.10, 1.4.11 AND so fucking on till my lazy ass will have an idea for 1.5 or idk
-	//why would i even update it, like really, i can just edit it in unity
+	public string[] itemNames = new string[]
 	{
 		"Nothing",
-		"Energy flavored Zesty Bar",
-		"Yellow Door Lock",
-		"Principal's Keys",
-		"BSODA",
+		"Zesty Bar",
+		"Lock",
+		"Keys",
+		"BSODEA",
 		"Quarter",
 		"Reset",
 		"Alarm Clock",
-		"WD-NoSquee (Door Type)",
-		"Safety Scissors",
-		"Big Ol' Boots",
-		"Magic Powder"
+		"WD-39",
+		"Scissors",
+		"BBoots",
+		"Magic Powder",
+        "1$",
 	};
 
     public int exitsToCollect = 4;

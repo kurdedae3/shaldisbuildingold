@@ -62,16 +62,16 @@ public class StartButton : MonoBehaviour
         while (!operation.isDone)
         {
             float progress = Mathf.Clamp01(operation.progress / 0.9f);
-            if (loadingSlider != null)
-                loadingSlider.value = progress;
-            if (progressText != null)
-                progressText.text = Mathf.RoundToInt(progress * 100) + "%";
+            //if (loadingSlider != null)
+            //   loadingSlider.value = progress;
+            //if (progressText != null)
+            //    progressText.text = Mathf.RoundToInt(progress * 100) + "%";
             yield return null;
         }
     }
 
-    public Slider loadingSlider;
-    public TextMeshProUGUI progressText;
+    //public Slider loadingSlider;
+    //public TextMeshProUGUI progressText;
     public GameObject loadingScreen;
     public Mode currentMode;
 

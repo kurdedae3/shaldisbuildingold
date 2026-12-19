@@ -5,10 +5,6 @@ using TMPro;
 
 public class CurrencyScript : MonoBehaviour
 {
-    public GameControllerScript gc;
-    public TextMeshProUGUI textMesh;
-    public Transform playerTransform;
-    double Money = 0.00;
     void Start()
     {
 
@@ -77,4 +73,9 @@ public class CurrencyScript : MonoBehaviour
     {
         Money = Money + 1.00;
     }
+
+    public GameControllerScript gc;
+    public TextMeshProUGUI textMesh;
+    public Transform playerTransform;
+    double Money = 0.00;
 }

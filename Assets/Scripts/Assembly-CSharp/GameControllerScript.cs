@@ -85,22 +85,38 @@ public class GameControllerScript : MonoBehaviour
             if (Input.GetButtonDown("Pause"))
             {
                 if (!this.gamePaused)
+                {
                     this.PauseGame();
+                }
                 else
+                {
                     this.UnpauseGame();
+                }
             }
             if (Input.GetKeyDown(KeyCode.Y) & this.gamePaused)
+            {
                 this.ExitGame();
+            }
             else if (Input.GetKeyDown(KeyCode.N) & this.gamePaused)
+            {
                 this.UnpauseGame();
+            }
             if (!this.gamePaused & Time.timeScale != 1f)
+            {
                 Time.timeScale = 1f;
+            }
             if (Input.GetMouseButtonDown(1) && Time.timeScale != 0f)
+            {
                 this.UseItem();
+            }
             if ((Input.GetAxis("Mouse ScrollWheel") > 0f && Time.timeScale != 0f))
+            {
                 this.DecreaseItemSelection();
+            }
             else if ((Input.GetAxis("Mouse ScrollWheel") < 0f && Time.timeScale != 0f))
+            {
                 this.IncreaseItemSelection();
+            }
             if (Time.timeScale != 0f)
             {
                 if (Input.GetKeyDown(KeyCode.Alpha1))
@@ -136,9 +152,13 @@ public class GameControllerScript : MonoBehaviour
                 Time.timeScale = 0f;
         }
         if (this.player.stamina < 0f & !this.warning.activeSelf)
+        {
             this.warning.SetActive(true);
+        }
         else if (this.player.stamina > 0f & this.warning.activeSelf)
+        {
             this.warning.SetActive(false);
+        }
         if (this.player.stamina < 0f) //poorly made, like my health irl
         {
             this.warning.SetActive(true);
@@ -146,13 +166,15 @@ public class GameControllerScript : MonoBehaviour
 			this.sprintBar.GetComponent<RawImage>().color = Color.red;
 			this.warning.GetComponent<TMP_Text>().color = Color.red;
             this.warning.GetComponent<TMPro.TMP_Text>().text = "0";
-            this.warning.GetComponent<TMPro.TMP_Text>().fontSize = 43;
+            this.warning.GetComponent<TMPro.TMP_Text>().fontSize = 64.3f;
         }
         else if (this.player.stamina >= 0f)
         {
             int num = Mathf.RoundToInt(this.player.stamina);
             if (this.player.stamina < (float)num)
+            {
                 num--;
+            }
             this.warning.SetActive(true);
             if (num >= 1)
             {
@@ -165,7 +187,9 @@ public class GameControllerScript : MonoBehaviour
         if (this.player.gameOver)
         {
             if (this.mode == "endless" && this.notebooks > PlayerPrefs.GetInt("HighBooks") && !this.highScoreText.activeSelf)
+            {   
                 this.highScoreText.SetActive(true);
+            }
             Time.timeScale = 0f;
             this.gameOverDelay -= Time.unscaledDeltaTime * 0.5f;
             this.camera.farClipPlane = this.gameOverDelay * 400f; //Set camera farClip 
@@ -179,7 +203,9 @@ public class GameControllerScript : MonoBehaviour
                 if (this.mode == "endless")
                 {
                     if (this.notebooks > PlayerPrefs.GetInt("HighBooks"))
+                    {
                         PlayerPrefs.SetInt("HighBooks", this.notebooks);
+                    }
                     PlayerPrefs.SetInt("CurrentBooks", this.notebooks);
                 }
                 Time.timeScale = 1f;
@@ -196,31 +222,54 @@ public class GameControllerScript : MonoBehaviour
         this.checkforallnotebook();
         this.checkspeed();
         if (timeout)
+        {
             RenderSettings.skybox.SetFloat("_Rotation", Time.time * 10f);
+        }
     }
 
     private void fuckyou()
     {
         if (this.mode == "hard" && this.notebooks == 14 && !this.finaleMode)
+        {
             this.notebooks2ndround.SetActive(true);
+        }
         else if (this.mode == "random" && this.notebooks >= this.targetNotebooks && !this.finaleMode)
+        {
             this.ActivateFinaleMode();
-    } // yes i was too lazy to fix it so i just found a work around 
+        }
+    } // yes i was too lazy to fix it normaly, pak you bradar
     //huj was w dupe 
 
     private void checkforallnotebook() //this checks norebooks, WHY, cuz i have enough of fucking with this code, KURWAAAAAAAAAAAAAAAAAAAAA
     {
-        if (this.mode == "hard" && this.notebooks <= 26 && !this.finaleMode)
+        if (this.mode == "hard" && this.notebooks == 26 && !this.finaleMode)
+        {
             this.ActivateFinaleMode();
-        else if (this.mode == "story" || this.mode == "fast" && this.notebooks == 14 && !this.finaleMode)
+        }
+        else if ((this.mode == "story" || this.mode == "fast" || this.mode == "speedrun") && this.notebooks >= 14 && !this.finaleMode)
+        {
             this.ActivateFinaleMode();
+        }
     }
 
     public void checkspeed()
     {
         if (this.mode == "speedrun" && this.notebooks >= 14 && !finaleMode)
+        {
             this.ActivateFinaleMode();
+        }
     }
+
+    /*public void tryingtofixthispieceoffuckingshit()
+    {
+        if (this.notebooks == targetNotebooks)
+        {
+            this.entrance_0.Raise();
+            this.entrance_1.Raise();
+            this.entrance_2.Raise();
+            this.entrance_3.Raise();
+        }
+    }*/
 
     public void UpdateNotebookCount()
     {
@@ -271,7 +320,18 @@ public class GameControllerScript : MonoBehaviour
     {
         this.notebooks++;
         this.UpdateNotebookCount();
-        baldiScrpt.speed += UnityEngine.Random.Range(1.5f, 3.51f);
+        if (this.mode == "story" || this.mode == "endless")
+        {
+            baldiScrpt.speed += 0.5f;
+        }
+        else if (this.mode == "hard")
+        {
+            baldiScrpt.speed += 1f;
+        }
+        else if (this.mode == "random" || this.mode == "speedrun")
+        {
+            baldiScrpt.speed += UnityEngine.Random.Range(0.2f, 1f);
+        }
         scorescript.AddScore(notebookamount);
     }
 
@@ -279,7 +339,7 @@ public class GameControllerScript : MonoBehaviour
     {
         if (!this.learningActive)
         {
-            this.cursorController.LockCursor(); //this literally explains itself
+            this.cursorController.LockCursor(); 
             this.mouseLocked = true;
             this.reticle.SetActive(true);
         }
@@ -287,7 +347,7 @@ public class GameControllerScript : MonoBehaviour
 
     public void UnlockMouse()
     {
-        this.cursorController.UnlockCursor(); //Do i need to explain this one?
+        this.cursorController.UnlockCursor();
         this.mouseLocked = false;
         this.reticle.SetActive(false);
     }
@@ -296,7 +356,9 @@ public class GameControllerScript : MonoBehaviour
     {
         if (!this.learningActive)
         {
+            {
                 this.UnlockMouse();
+            }
             Time.timeScale = 0f;
             this.gamePaused = true;
             this.pauseMenu.SetActive(true);
@@ -322,17 +384,6 @@ public class GameControllerScript : MonoBehaviour
 
     public void ActivateSpoopMode()
     {
-        if (this.mode == "hns")
-        {
-            //this.ActivateHideNSeekMode();
-            this.spoopMode = true;
-            this.entrance_0.Lower();
-            this.entrance_1.Lower();
-            this.entrance_2.Lower();
-            this.entrance_3.Lower();
-            this.baldiTutor.SetActive(false);
-            this.baldi.SetActive(true);
-        }
         if (this.mode == "story" || this.mode == "fast" || this.mode == "endless" || this.mode == "random" || this.mode == "speedrun")
         {
             this.spoopMode = true;
@@ -388,7 +439,9 @@ public class GameControllerScript : MonoBehaviour
         if (!timeout)
         {
             if (PlayerPrefs.GetInt("Rumble") == 1)
+            {
                 this.audioDevice.PlayOneShot(this.aud_escapesomg);
+            }
         }
     }
 
@@ -407,7 +460,9 @@ public class GameControllerScript : MonoBehaviour
     public void GetAngry(float value)
     {
         if (!this.spoopMode && !this.finaleMode)
+        {
             this.ActivateSpoopMode();
+        }
         this.baldiScrpt.GetAngry(value);
     }
 
@@ -450,8 +505,10 @@ public class GameControllerScript : MonoBehaviour
 	{
 		this.itemSelected++;
 		if (this.itemSelected > 4)
+        {
 			this.itemSelected = 0;
-		this.itemSelect.anchoredPosition = new Vector3((float)this.itemSelectOffset[this.itemSelected], 23f, 0f); //Moves the item selector background(the red rectangle)
+		}
+        this.itemSelect.anchoredPosition = new Vector3((float)this.itemSelectOffset[this.itemSelected], 23f, 0f); //Moves the item selector background(the red rectangle)
 		this.UpdateItemName();
 	}
 
@@ -460,8 +517,10 @@ public class GameControllerScript : MonoBehaviour
 	{
 		this.itemSelected--;
 		if (this.itemSelected < 0)
+        {
 			this.itemSelected = 4;
-		this.itemSelect.anchoredPosition = new Vector3((float)this.itemSelectOffset[this.itemSelected], 23f, 0f); //Moves the item selector background(the red rectangle)
+		}
+        this.itemSelect.anchoredPosition = new Vector3((float)this.itemSelectOffset[this.itemSelected], 23f, 0f); //Moves the item selector background(the red rectangle)
 		this.UpdateItemName();
 	}
 
@@ -675,7 +734,7 @@ public class GameControllerScript : MonoBehaviour
             }
         }
     }
-    //and yes ari, craldi scripts are stil in this mother fuckin mod
+    //and yes ari, craldi scripts are stil in this mother fuckin mod, update, they arent
     public IEnumerator Speed()
     {
         yield return new WaitForSeconds(UnityEngine.Random.Range(90, 121)); //from a random tutorial....
@@ -774,24 +833,6 @@ public class GameControllerScript : MonoBehaviour
 		this.crafters.SetActive(false); // idi nahui stupid sock
 	}
 
-	/*public void Fliparoo()
-	{
-		this.player.height = 6f;
-		this.player.fliparoo = 270f;
-		this.player.flipaturn = 1f;
-		Camera.main.GetComponent<CameraScript>().offset = new Vector3(0f, -1f, 0f);
-	}*/
-
-    public void tryingtofixthispieceoffuckingshit()
-    {
-        if (this.exitsReached==4)
-        {
-            this.entrance_0.Raise();
-            this.entrance_1.Raise();
-            this.entrance_2.Raise();
-            this.entrance_3.Raise();
-        }
-    }
     [Header("Main Shit")]
     public CursorControllerScript cursorController;
 	public PlayerScript player;

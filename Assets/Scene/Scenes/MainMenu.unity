@@ -5914,8 +5914,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c93625e87482de7429ace8476e3bcdb3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  loadingSlider: {fileID: 475627376}
-  progressText: {fileID: 0}
   loadingScreen: {fileID: 393086131}
   currentMode: 0
 --- !u!114 &155016207
@@ -10839,7 +10837,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 800549338}
   m_HandleRect: {fileID: 800549337}
   m_Direction: 2
-  m_Value: 1.0000001
+  m_Value: 0.9999999
   m_Size: 0.5205497
   m_NumberOfSteps: 0
   m_OnValueChanged:
@@ -11071,8 +11069,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c93625e87482de7429ace8476e3bcdb3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  loadingSlider: {fileID: 475627376}
-  progressText: {fileID: 0}
   loadingScreen: {fileID: 393086131}
   currentMode: 2
 --- !u!114 &889219112
@@ -11393,8 +11389,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c93625e87482de7429ace8476e3bcdb3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  loadingSlider: {fileID: 475627376}
-  progressText: {fileID: 0}
   loadingScreen: {fileID: 393086131}
   currentMode: 1
 --- !u!114 &916612290
@@ -11595,8 +11589,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c93625e87482de7429ace8476e3bcdb3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  loadingSlider: {fileID: 475627376}
-  progressText: {fileID: 0}
   loadingScreen: {fileID: 393086131}
   currentMode: 7
 --- !u!114 &952011591
@@ -12885,8 +12877,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c93625e87482de7429ace8476e3bcdb3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  loadingSlider: {fileID: 475627376}
-  progressText: {fileID: 0}
   loadingScreen: {fileID: 393086131}
   currentMode: 6
 --- !u!114 &1114819567
@@ -15077,8 +15067,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c93625e87482de7429ace8476e3bcdb3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  loadingSlider: {fileID: 475627376}
-  progressText: {fileID: 0}
   loadingScreen: {fileID: 393086131}
   currentMode: 5
 --- !u!114 &1470125364
@@ -16492,7 +16480,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: SHaldi's Building 1.9
+  m_text: SHaldi's Building 2.0! Beta 1
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 21749360ea10093439a1f9266c91c718, type: 2}
   m_sharedMaterial: {fileID: 2100000, guid: 9ea8bb120e8a8ba4aa942913babb2161, type: 2}
@@ -18058,7 +18046,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 0.6876261, g: 0.6876261, b: 0.6876261, a: 1}
+  m_Color: {r: 0.6876261, g: 0.6876261, b: 0.6876261, a: 0.9411765}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -20037,8 +20025,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c93625e87482de7429ace8476e3bcdb3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  loadingSlider: {fileID: 475627376}
-  progressText: {fileID: 0}
   loadingScreen: {fileID: 393086131}
   currentMode: 8
 --- !u!114 &2046437542
@@ -21101,17 +21087,17 @@ PrefabInstance:
     - target: {fileID: 3726539983801154543, guid: 795933f529a163842a22f0ad4fbd6b23,
         type: 3}
       propertyPath: m_AnchorMax.x
-      value: 0
+      value: 0.3
       objectReference: {fileID: 0}
     - target: {fileID: 3726539983801154543, guid: 795933f529a163842a22f0ad4fbd6b23,
         type: 3}
       propertyPath: m_AnchorMax.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3726539983801154543, guid: 795933f529a163842a22f0ad4fbd6b23,
         type: 3}
       propertyPath: m_AnchorMin.x
-      value: 0
+      value: 0.3
       objectReference: {fileID: 0}
     - target: {fileID: 4852913941996050132, guid: 795933f529a163842a22f0ad4fbd6b23,
         type: 3}
@@ -21126,32 +21112,32 @@ PrefabInstance:
     - target: {fileID: 6068854250190953008, guid: 795933f529a163842a22f0ad4fbd6b23,
         type: 3}
       propertyPath: m_AnchorMax.x
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6068854250190953008, guid: 795933f529a163842a22f0ad4fbd6b23,
         type: 3}
       propertyPath: m_AnchorMax.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6068854250190953008, guid: 795933f529a163842a22f0ad4fbd6b23,
         type: 3}
       propertyPath: m_AnchorMin.y
-      value: 0
+      value: 0.5772056
       objectReference: {fileID: 0}
     - target: {fileID: 7192317752772435810, guid: 795933f529a163842a22f0ad4fbd6b23,
         type: 3}
       propertyPath: m_AnchorMax.x
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7192317752772435810, guid: 795933f529a163842a22f0ad4fbd6b23,
         type: 3}
       propertyPath: m_AnchorMax.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7192317752772435810, guid: 795933f529a163842a22f0ad4fbd6b23,
         type: 3}
       propertyPath: m_SizeDelta.x
-      value: 0
+      value: -17
       objectReference: {fileID: 0}
     - target: {fileID: 8021866754135525971, guid: 795933f529a163842a22f0ad4fbd6b23,
         type: 3}
@@ -21166,17 +21152,17 @@ PrefabInstance:
     - target: {fileID: 8407733416631896167, guid: 795933f529a163842a22f0ad4fbd6b23,
         type: 3}
       propertyPath: m_AnchorMax.x
-      value: 0
+      value: 0.3
       objectReference: {fileID: 0}
     - target: {fileID: 8407733416631896167, guid: 795933f529a163842a22f0ad4fbd6b23,
         type: 3}
       propertyPath: m_AnchorMax.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8407733416631896167, guid: 795933f529a163842a22f0ad4fbd6b23,
         type: 3}
       propertyPath: m_AnchorMin.x
-      value: 0
+      value: 0.3
       objectReference: {fileID: 0}
     - target: {fileID: 8540920486461331755, guid: 795933f529a163842a22f0ad4fbd6b23,
         type: 3}
@@ -21291,7 +21277,7 @@ PrefabInstance:
     - target: {fileID: 8941552331967960321, guid: 795933f529a163842a22f0ad4fbd6b23,
         type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

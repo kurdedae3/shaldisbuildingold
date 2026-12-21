@@ -12,9 +12,8 @@ public class EndlessTextScript : MonoBehaviour
 		this.text.text = string.Concat(new object[]
 		{
 			this.text.text,
-			"\nHigh Score: ",
+			"\nTotal:",
 			PlayerPrefs.GetInt("HighBooks"),
-			" Notebooks"
 		});
 	}
 

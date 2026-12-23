@@ -4,7 +4,7 @@ using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using TMPro;
 
-public class makename : MonoBehaviour
+public class makename : MonoBehaviour // yes i know this name makes no fucking sense
 {
     public enum Mode
     {
@@ -15,7 +15,8 @@ public class makename : MonoBehaviour
         Hard,
         Random,
         Speedrun,
-        StorywithTimeLimit,
+        UltraHard,
+        Explorer,
     }
     public void PickStory()
     {
@@ -68,8 +69,15 @@ public class makename : MonoBehaviour
 
     public void PickStorywithTimeLimit()
     {
-        this.currentMode = Mode.StorywithTimeLimit;
-        PlayerPrefs.SetString("CurrentMode", "storywithtime");
+        this.currentMode = Mode.UltraHard;
+        PlayerPrefs.SetString("CurrentMode", "ultrahard");
+        PlayerPrefs.Save();
+    }
+
+    public void PickExplorer()
+    {
+        this.currentMode = Mode.Explorer;
+        PlayerPrefs.SetString("CurrentMode", "exp");
         PlayerPrefs.Save();
     }
 
@@ -103,11 +111,14 @@ public class makename : MonoBehaviour
         {
             PlayerPrefs.SetString("CurrentMode", "speedrun");
         }
-        else if (this.currentMode == Mode.StorywithTimeLimit)
+        else if (this.currentMode == Mode.UltraHard)
         {
-            PlayerPrefs.SetString("CurrentMode", "storywithtime");
+            PlayerPrefs.SetString("CurrentMode", "ultrahard");
         }
-
+        else if (this.currentMode == Mode.Explorer)
+        {
+            PlayerPrefs.SetString("CurrentMode", "exp");
+        }
         PlayerPrefs.Save();
         StartCoroutine(LoadSceneAsync("School"));
     }

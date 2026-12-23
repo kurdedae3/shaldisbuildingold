@@ -6,17 +6,6 @@ using TMPro;
 
 public class StartButton : MonoBehaviour
 {
-    public enum Mode
-    {
-        Story,
-        Endless,
-        Fast,
-        DT,
-        Hard,
-        Random,
-        Speedrun,
-        StorywithTimeLimit,
-    }
 
     public void StartGame()
     {
@@ -70,8 +59,18 @@ public class StartButton : MonoBehaviour
         }
     }
 
-    //public Slider loadingSlider;
-    //public TextMeshProUGUI progressText;
+    public enum Mode
+    {
+        Story,
+        Endless,
+        Fast,
+        DT,
+        Hard,
+        Random,
+        Speedrun,
+        StorywithTimeLimit,
+    }
+
     public GameObject loadingScreen;
     public Mode currentMode;
 

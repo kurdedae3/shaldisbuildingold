@@ -1,0 +1,130 @@
+using System.Collections;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.UI;
+using TMPro;
+
+public class makename : MonoBehaviour
+{
+    public enum Mode
+    {
+        Story,
+        Endless,
+        Fast,
+        DT,
+        Hard,
+        Random,
+        Speedrun,
+        StorywithTimeLimit,
+    }
+    public void PickStory()
+    {
+        this.currentMode = Mode.Story;
+        PlayerPrefs.SetString("CurrentMode", "story");
+        PlayerPrefs.Save();
+    }
+
+    public void PickEndless()
+    {
+        this.currentMode = Mode.Endless;
+        PlayerPrefs.SetString("CurrentMode", "endless");
+        PlayerPrefs.Save();
+    }
+
+    public void PickFast()
+    {
+        this.currentMode = Mode.Fast;
+        PlayerPrefs.SetString("CurrentMode", "fast");
+        PlayerPrefs.Save();
+    }
+
+    public void PickDT()
+    {
+        this.currentMode = Mode.DT;
+        PlayerPrefs.SetString("CurrentMode", "dt");
+        PlayerPrefs.Save();
+    }
+
+    public void PickHard()
+    {
+        this.currentMode = Mode.Hard;
+        PlayerPrefs.SetString("CurrentMode", "hard");
+        PlayerPrefs.Save();
+    }
+
+    public void PickRandom()
+    {
+        this.currentMode = Mode.Random;
+        PlayerPrefs.SetString("CurrentMode", "random");
+        PlayerPrefs.Save();
+    }
+
+    public void PickSpeedrun()
+    {
+        this.currentMode = Mode.Speedrun;
+        PlayerPrefs.SetString("CurrentMode", "speedrun");
+        PlayerPrefs.Save();
+    }
+
+    public void PickStorywithTimeLimit()
+    {
+        this.currentMode = Mode.StorywithTimeLimit;
+        PlayerPrefs.SetString("CurrentMode", "storywithtime");
+        PlayerPrefs.Save();
+    }
+
+    public void StartGame()
+    {
+        if (this.currentMode == Mode.Story)
+        {
+            PlayerPrefs.SetString("CurrentMode", "story");
+        }
+        else if (this.currentMode == Mode.Endless)
+        {
+            PlayerPrefs.SetString("CurrentMode", "endless");
+        }
+        else if (this.currentMode == Mode.Fast)
+        {
+            PlayerPrefs.SetString("CurrentMode", "fast");
+        }
+        else if (this.currentMode == Mode.DT)
+        {
+            PlayerPrefs.SetString("CurrentMode", "dt");
+        }
+        else if (this.currentMode == Mode.Hard)
+        {
+            PlayerPrefs.SetString("CurrentMode", "hard");
+        }
+        else if (this.currentMode == Mode.Random)
+        {
+            PlayerPrefs.SetString("CurrentMode", "random");
+        }
+        else if (this.currentMode == Mode.Speedrun)
+        {
+            PlayerPrefs.SetString("CurrentMode", "speedrun");
+        }
+        else if (this.currentMode == Mode.StorywithTimeLimit)
+        {
+            PlayerPrefs.SetString("CurrentMode", "storywithtime");
+        }
+
+        PlayerPrefs.Save();
+        StartCoroutine(LoadSceneAsync("School"));
+    }
+
+    IEnumerator LoadSceneAsync(string sceneName)
+    {
+        if (loadingScreen != null)
+        {
+            loadingScreen.SetActive(true);
+        }
+        AsyncOperation operation = SceneManager.LoadSceneAsync(sceneName);
+        while (!operation.isDone)
+        {
+            yield return null;
+        }
+    }
+
+    public GameObject loadingScreen;
+    public Mode currentMode;
+}

@@ -17,7 +17,7 @@ public class AchievementExampleScript : MonoBehaviour
         this.Reset();
 	}
 
-	// Token: 0x06000121 RID: 289 RVA: 0x0000216C File Offset: 0x0000036C
+	// Token:token:tonken:tmoken'
 	private void Update()
 	{
 	}
@@ -25,24 +25,27 @@ public class AchievementExampleScript : MonoBehaviour
     private void Reset()
     {
         if (PlayerPrefs.GetInt(this.type) == 1)
-		{
-			this.achievementImage.color = new Color(255f, 255f, 255f);
+		{;
             this.achievementText.text = this.UnlockedText;
+			this.achievementDescription.text = this.UnlockedDescription;
+			this.achievementText.color = new Color(0.698f, 0.902f, 0.294f, 1f);
+			this.achievementDescription.color = new Color(0.698f, 0.902f, 0.294f, 1f);
 			return;
 		}
-		this.achievementImage.color = new Color(0f, 0f, 0f);
+		//this.achievementImage.color = new Color(0f, 0f, 0f);
+		this.achievementText.color = new Color(0.369f, 0.502f, 0.596f, 1f);
+		this.achievementDescription.color = new Color(0.369f, 0.502f, 0.596f, 1f);
         this.achievementText.text = this.lockedText;
+		this.achievementDescription.text = this.lockedDescription;
     }
-
-	// Token: 0x0400024A RID: 586
 	public TextMeshProUGUI achievementText;
-
+	public TextMeshProUGUI achievementDescription;
 	// Token: 0x0400024B RID: 587
 	public Image achievementImage;
-
     public string type;
-
     public string lockedText;
-
     public string UnlockedText;
+	public string UnlockedDescription;
+	public string lockedDescription;
+
 }

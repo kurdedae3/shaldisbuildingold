@@ -85,7 +85,7 @@ public class makename : MonoBehaviour // yes i know this name makes no fucking s
     public void PickExplorer()
     {
         this.currentMode = Mode.Explorer;
-        PlayerPrefs.SetString("CurrentMode", "exp");
+        PlayerPrefs.SetString("CurrentMode", "explorer");
         PlayerPrefs.Save();
     }
 
@@ -129,7 +129,7 @@ public class makename : MonoBehaviour // yes i know this name makes no fucking s
         }
         else if (this.currentMode == Mode.Explorer)
         {
-            PlayerPrefs.SetString("CurrentMode", "exp");
+            PlayerPrefs.SetString("CurrentMode", "explorer");
         }
         PlayerPrefs.Save();
         StartCoroutine(LoadSceneAsync("School"));

@@ -286,7 +286,7 @@ public class GameControllerScript : MonoBehaviour
         else if (this.mode == "hard" || this.mode == "fasthard" || this.mode == "ultrahard") 
         {
             this.targetNotebooks = 26;
-            this.notebookCount.text = this.notebooks.ToString() + "/26";
+            this.notebookCount.text = this.notebooks.ToString() + "/" + targetNotebooks;
             if (this.mode == "ultrahard")
             {
                 if (UnityEngine.Random.Range(0, 10000) == 0)
@@ -298,7 +298,7 @@ public class GameControllerScript : MonoBehaviour
         else if (this.mode == "endless")
         {
             hasTarget = false;
-            this.notebookCount.text = this.notebooks.ToString() + "/inf";
+            this.notebookCount.text = this.notebooks.ToString();
         }
         else if (this.mode == "random")
         {
@@ -443,6 +443,14 @@ public class GameControllerScript : MonoBehaviour
             this.audioDevice.PlayOneShot(this.aud_Hang);
             this.learnMusic.Stop();
             this.schoolMusic.Stop();
+        }
+        else if (this.mode == "freerun" || this.mode == "explorer")
+        {
+            this.baldi.SetActive(false);
+        }
+        else if (this.mode == "explorer")
+        {
+            this.characters.SetActive(false);
         }
     }
 
@@ -989,4 +997,5 @@ public class GameControllerScript : MonoBehaviour
     public ScoringScript scorescript;  
     public int bsodaAmount;
     public int notebookamount;
+    public GameObject characters; 
 }

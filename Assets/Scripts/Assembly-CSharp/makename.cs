@@ -16,6 +16,7 @@ public class makename : MonoBehaviour // yes i know this name makes no fucking s
         Random,
         Speedrun,
         UltraHard,
+        FastHard,
         Explorer,
     }
     public void PickStory()
@@ -74,6 +75,13 @@ public class makename : MonoBehaviour // yes i know this name makes no fucking s
         PlayerPrefs.Save();
     }
 
+    public void PickFastHard()
+    {
+        this.currentMode = Mode.FastHard;
+        PlayerPrefs.SetString("CurrentMode", "fasthard");
+        PlayerPrefs.Save();
+    }
+
     public void PickExplorer()
     {
         this.currentMode = Mode.Explorer;
@@ -114,6 +122,10 @@ public class makename : MonoBehaviour // yes i know this name makes no fucking s
         else if (this.currentMode == Mode.UltraHard)
         {
             PlayerPrefs.SetString("CurrentMode", "ultrahard");
+        }
+        else if (this.currentMode == Mode.FastHard)
+        {
+            PlayerPrefs.SetString("CurrentMode", "fasthard");
         }
         else if (this.currentMode == Mode.Explorer)
         {

@@ -56,7 +56,10 @@ public class GameControllerScript : MonoBehaviour
         }
         else if (this.mode == "hard")
         {
-            baldiScrpt.speed *= 2;   
+            baldiScrpt.speed *= 1.75f; 
+            RenderSettings.ambientLight = new Color32(12, 12, 12, 255);  
+            RenderSettings.skybox = TimeOutSkybox;
+            this.playerFlashLight.SetActive(true);
         }
         else if (this.mode == "random" || this.mode == "storywithtime")
         {
@@ -67,9 +70,21 @@ public class GameControllerScript : MonoBehaviour
         {
             this.Timer.SetActive(true);
         }
-        else if (this.mode == "ulthard")
+        else if (this.mode == "ultrahard")
         {
             RenderSettings.skybox = TimeOutSkybox;
+            RenderSettings.ambientLight = new Color32(12, 12, 12, 255);
+            RenderSettings.fog = true;
+            RenderSettings.ambientMode = UnityEngine.Rendering.AmbientMode.Flat;
+        }
+        else if (this.mode == "fasthard")
+        {
+            player.walkSpeed *= 0.99f;
+            player.runSpeed *= 1.05f;
+            baldiScrpt.speed *= 3;
+            RenderSettings.ambientLight = new Color32(12, 12, 12, 255);
+            RenderSettings.skybox = TimeOutSkybox;
+            this.playerFlashLight.SetActive(true);
         }
         this.schoolMusic.Play(); //Play the school music
         this.LockMouse(); //Prevent the mouse from moving
@@ -196,7 +211,7 @@ public class GameControllerScript : MonoBehaviour
             this.audioDevice.PlayOneShot(this.aud_buzz);
             if (PlayerPrefs.GetInt("Rumble") == 1)
             {
-
+                //i forgor
             }
             if (this.gameOverDelay <= 0f)
             {
@@ -229,7 +244,7 @@ public class GameControllerScript : MonoBehaviour
 
     private void fuckyou()
     {
-        if (this.mode == "hard" && this.notebooks == 14 && !this.finaleMode)
+        if ((this.mode == "hard" || this.mode == "fasthard" || this.mode == "ultrahard") && this.notebooks == 14 && !this.finaleMode)
         {
             this.notebooks2ndround.SetActive(true);
         }
@@ -242,7 +257,7 @@ public class GameControllerScript : MonoBehaviour
 
     private void checkforallnotebook() //this checks norebooks, WHY, cuz i have enough of fucking with this code, KURWAAAAAAAAAAAAAAAAAAAAA
     {
-        if (this.mode == "hard" && this.notebooks == 26 && !this.finaleMode)
+        if ((this.mode == "hard" || this.mode == "fasthard" || this.mode == "ultrahard") && this.notebooks == 26 && !this.finaleMode) //zobaczymy jak bardzo wlasnie spierdolilem cala gre
         {
             this.ActivateFinaleMode();
         }
@@ -260,29 +275,25 @@ public class GameControllerScript : MonoBehaviour
         }
     }
 
-    /*public void tryingtofixthispieceoffuckingshit()
-    {
-        if (this.notebooks == targetNotebooks)
-        {
-            this.entrance_0.Raise();
-            this.entrance_1.Raise();
-            this.entrance_2.Raise();
-            this.entrance_3.Raise();
-        }
-    }*/
-
     public void UpdateNotebookCount()
     {
         bool hasTarget = true;
         if (this.mode == "story" || this.mode == "fast" || this.mode == "storywithtime" || this.mode == "speedrun")//uhh aleast this works no
         {
             targetNotebooks = 14;
-            this.notebookCount.text = this.notebooks.ToString() + "/14";
+            this.notebookCount.text = this.notebooks.ToString() + "/" + targetNotebooks;
         }
-        else if (this.mode == "hard")
+        else if (this.mode == "hard" || this.mode == "fasthard" || this.mode == "ultrahard") 
         {
             this.targetNotebooks = 26;
             this.notebookCount.text = this.notebooks.ToString() + "/26";
+            if (this.mode == "ultrahard")
+            {
+                if (UnityEngine.Random.Range(0, 10000) == 0)
+                {
+                    targetNotebooks = 31;
+                }
+            }
         }
         else if (this.mode == "endless")
         {
@@ -314,6 +325,7 @@ public class GameControllerScript : MonoBehaviour
             this.ActivateFinaleMode();
             this.escapeMusic.Play();
         }
+        
     }
 
     public void CollectNotebook()
@@ -324,7 +336,7 @@ public class GameControllerScript : MonoBehaviour
         {
             baldiScrpt.speed += 0.5f;
         }
-        else if (this.mode == "hard")
+        else if (this.mode == "hard" || this.mode == "ultrahard" || this.mode == "fasthard")
         {
             baldiScrpt.speed += 1f;
         }
@@ -333,6 +345,12 @@ public class GameControllerScript : MonoBehaviour
             baldiScrpt.speed += UnityEngine.Random.Range(0.2f, 1f);
         }
         scorescript.AddScore(notebookamount);
+    }
+
+    //an actual debug menu, zajebiscie
+    public void infiniteitems()
+    {
+        infiniteit = true;
     }
 
     public void LockMouse()
@@ -838,7 +856,7 @@ public class GameControllerScript : MonoBehaviour
 	public PlayerScript player;
 	public Transform playerTransform;
 	public Transform cameraTransform;
-	public Camera camera;
+	public new Camera camera;
 	private int cullingMask;
 	public EntranceScript entrance_0;
 	public EntranceScript entrance_1;
@@ -895,6 +913,7 @@ public class GameControllerScript : MonoBehaviour
     public TMP_Text itemText;
     public UnityEngine.Object[] items = new UnityEngine.Object[12];
 	public Texture[] itemTextures = new Texture[12];
+    public bool infiniteit;
 	public GameObject bsodaSpray;
 	public GameObject alarmClock;
 	public TMP_Text notebookCount;

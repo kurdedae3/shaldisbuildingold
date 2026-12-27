@@ -29,5 +29,9 @@ public class EndRoundTimer : MonoBehaviour
         {
             gc.ActivateTimeOut();
         }
+        if (this.timeLeft == 10)
+        {
+            this.text.GetComponent<TMP_Text>().color = Color.red;
+        }
     }
 }

@@ -93,6 +93,7 @@ public class GameControllerScript : MonoBehaviour
         this.gameOverDelay = 0.5f;
     }
 
+    // im so evil i posted on gamebanana a beta build of 2.0 called 1.10 beta 3.2 but in reality im on beta 5/6 of 2.0, IM SO EVIL 25th of dec 2026
     private void Update()
     {
         if (!this.learningActive)
@@ -174,14 +175,13 @@ public class GameControllerScript : MonoBehaviour
         {
             this.warning.SetActive(false);
         }
-        if (this.player.stamina < 0f) //poorly made, like my health irl
+        if (this.player.stamina < 10f) //poorly made, like my health irl
         {
             this.warning.SetActive(true);
-			this.sliderfill.GetComponent<Image>().color = Color.red;
+			this.sliderfill.GetComponent<Image>().color = new Color(172f / 255f, 44f / 255f, 9f / 255f, 1f);
 			this.sprintBar.GetComponent<RawImage>().color = Color.red;
 			this.warning.GetComponent<TMP_Text>().color = Color.red;
-            this.warning.GetComponent<TMPro.TMP_Text>().text = "0";
-            this.warning.GetComponent<TMPro.TMP_Text>().fontSize = 64.3f;
+            this.jebaneST.SetActive(true);
         }
         else if (this.player.stamina >= 0f)
         {
@@ -191,12 +191,13 @@ public class GameControllerScript : MonoBehaviour
                 num--;
             }
             this.warning.SetActive(true);
-            if (num >= 1)
+            if (num >= 11)
             {
-				this.sliderfill.GetComponent<Image>().color = Color.white;
-				this.sprintBar.GetComponent<RawImage>().color = Color.white;
-				this.warning.GetComponent<TMP_Text>().color = Color.white;
-                this.warning.GetComponent<TMPro.TMP_Text>().text = num.ToString() + "";
+                this.sliderfill.GetComponent<Image>().color = new Color(1f, 1f, 1f, 0.822f);
+                this.sprintBar.GetComponent<RawImage>().color = new Color(1f, 1f, 1f, 0.822f);
+                this.warning.GetComponent<TMP_Text>().color = new Color(1f, 1f, 1f, 1f);
+                this.warning.GetComponent<TMPro.TMP_Text>().text = num.ToString();
+                this.jebaneST.SetActive(false);
             }
         }
         if (this.player.gameOver)
@@ -234,12 +235,13 @@ public class GameControllerScript : MonoBehaviour
             this.audioDevice.Play();
         }
         this.fuckyou();
-        this.checkforallnotebook();
-        this.checkspeed();
-        if (timeout)
+        this.checkforallnotebookhuj();
+        this.checkspeedshit();
+        if (timeout || finaleMode)
         {
             RenderSettings.skybox.SetFloat("_Rotation", Time.time * 10f);
         }
+        this.targetNotebooksText.text = this.targetNotebooks.ToString();
     }
 
     private void fuckyou()
@@ -253,9 +255,9 @@ public class GameControllerScript : MonoBehaviour
             this.ActivateFinaleMode();
         }
     } // yes i was too lazy to fix it normaly, pak you bradar
-    //huj was w dupe 
+     //huj was w dupe 
 
-    private void checkforallnotebook() //this checks norebooks, WHY, cuz i have enough of fucking with this code, KURWAAAAAAAAAAAAAAAAAAAAA
+    private void checkforallnotebookhuj() //this checks norebooks, WHY, cuz i have enough of fucking with this code, KURWAAAAAAAAAAAAAAAAAAAAA
     {
         if ((this.mode == "hard" || this.mode == "fasthard" || this.mode == "ultrahard") && this.notebooks == 26 && !this.finaleMode) //zobaczymy jak bardzo wlasnie spierdolilem cala gre
         {
@@ -267,7 +269,7 @@ public class GameControllerScript : MonoBehaviour
         }
     }
 
-    public void checkspeed()
+    public void checkspeedshit()
     {
         if (this.mode == "speedrun" && this.notebooks >= 14 && !finaleMode)
         {
@@ -281,12 +283,12 @@ public class GameControllerScript : MonoBehaviour
         if (this.mode == "story" || this.mode == "fast" || this.mode == "storywithtime" || this.mode == "speedrun")//uhh aleast this works no
         {
             targetNotebooks = 14;
-            this.notebookCount.text = this.notebooks.ToString() + "/" + targetNotebooks;
+            this.notebookCount.text = this.notebooks.ToString();
         }
         else if (this.mode == "hard" || this.mode == "fasthard" || this.mode == "ultrahard") 
         {
             this.targetNotebooks = 26;
-            this.notebookCount.text = this.notebooks.ToString() + "/" + targetNotebooks;
+            this.notebookCount.text = this.notebooks.ToString();
             if (this.mode == "ultrahard")
             {
                 if (UnityEngine.Random.Range(0, 10000) == 0)
@@ -307,7 +309,7 @@ public class GameControllerScript : MonoBehaviour
                 this.targetNotebooks = UnityEngine.Random.Range(4, 14);
                 this.rolledRandom = true;
             }
-            this.notebookCount.text = this.notebooks.ToString() + "/" + this.targetNotebooks.ToString();
+            this.notebookCount.text = this.notebooks.ToString();
             return;
         }
         else if (hasTarget && this.notebooks >= targetNotebooks && !this.finaleMode && (this.mode == "story" || this.mode == "fast"))
@@ -325,7 +327,6 @@ public class GameControllerScript : MonoBehaviour
             this.ActivateFinaleMode();
             this.escapeMusic.Play();
         }
-        
     }
 
     public void CollectNotebook()
@@ -975,7 +976,6 @@ public class GameControllerScript : MonoBehaviour
     public GameObject REEEEEEEEEEEPEAtHardModeText;
     public GameObject notebooks2ndround;
     public GameObject another12books;
-
     public GameObject playtimeH;
     public GameObject principalH;
     public GameObject firstPrizeH;
@@ -983,6 +983,7 @@ public class GameControllerScript : MonoBehaviour
     private bool rolledRandom = false;
 	public RawImage sprintBar;
 	public Image sliderfill;
+    public GameObject jebaneST;
 	public AudioClip aud_ItemPickup;
 	public GameObject detailtext;
 	public GameObject detailtextnoteboos;
@@ -998,4 +999,6 @@ public class GameControllerScript : MonoBehaviour
     public int bsodaAmount;
     public int notebookamount;
     public GameObject characters; 
+    public TMP_Text targetNotebooksText;
+   // public TMP_Text texttargetNotebooks;
 }

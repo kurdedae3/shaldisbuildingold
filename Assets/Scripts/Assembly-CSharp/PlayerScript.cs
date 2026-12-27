@@ -35,6 +35,7 @@ public class PlayerScript : MonoBehaviour
 		this.PlayerMove();
 		this.StaminaCheck();
 		this.GuiltCheck();
+		this.hujhud();
 		if (this.cc.velocity.magnitude > 0f)
 		{
 			this.gc.LockMouse();
@@ -51,6 +52,11 @@ public class PlayerScript : MonoBehaviour
 		{
 			this.sweeping = false;
 			this.hugging = false;
+		}
+		if (damageFlashTimer > 0f)
+		{
+    		damageFlashTimer -= Time.deltaTime;
+    		this.sliderhealthfill.GetComponent<Image>().color = new Color(172f / 255f, 44f / 255f, 9f / 255f, 1f);
 		}
 	}
 
@@ -77,7 +83,6 @@ public class PlayerScript : MonoBehaviour
 				this.sensitivity = 1f;
 				if (this.cc.velocity.magnitude > 0.1f & !this.hugging & !this.sweeping)
 				{
-					Camera.main.fieldOfView = Mathf.LerpAngle(Camera.main.fieldOfView, 75f, 1.5f * Time.deltaTime);
 					this.ResetGuilt("running", 0.1f);
 				}
 			}
@@ -86,7 +91,6 @@ public class PlayerScript : MonoBehaviour
 				this.playerSpeed = this.walkSpeed;
 				if (this.sensitivityActive)
 				{
-					Camera.main.fieldOfView = Mathf.Lerp(Camera.main.fieldOfView, 70f, 30f * Time.deltaTime);
 					this.sensitivity = Mathf.Clamp((vector2 + vector).magnitude, 0f, 1f);
 				}
 				else
@@ -100,7 +104,6 @@ public class PlayerScript : MonoBehaviour
 			this.playerSpeed = this.walkSpeed;
 			if (this.sensitivityActive)
 			{
-				Camera.main.fieldOfView = Mathf.Lerp(Camera.main.fieldOfView, 70f, 40f * Time.deltaTime);
 				this.sensitivity = Mathf.Clamp((vector2 + vector).magnitude, 0f, 1f);
 			}
 			else
@@ -108,6 +111,15 @@ public class PlayerScript : MonoBehaviour
 				this.sensitivity = 1f;
 			}
 		}
+		if (Input.GetButton("Run") & this.stamina > 0f & this.cc.velocity.magnitude > 0.1f & !this.hugging & !this.sweeping)
+		{
+			Camera.main.fieldOfView = Mathf.Lerp(Camera.main.fieldOfView, 75f, 5f * Time.deltaTime);
+		}
+		else
+		{
+			Camera.main.fieldOfView = Mathf.Lerp(Camera.main.fieldOfView, 70f, 5f * Time.deltaTime);
+		}
+		this.currentSpeed = this.playerSpeed;
 		this.playerSpeed *= Time.deltaTime;
 		this.moveDirection = (vector + vector2).normalized * this.playerSpeed * this.sensitivity;
 		if (!(!this.jumpRope & !this.sweeping & !this.hugging))
@@ -154,15 +166,14 @@ public class PlayerScript : MonoBehaviour
 	{
 		if (other.transform.name == "SHaldi" & !gc.debugMode)
         {
-            this.health-=UnityEngine.Random.Range(5, 31); //deadly man
+            this.health-=UnityEngine.Random.Range(9, 41); //deadly man, even more deadly
 			this.audioDevice.PlayOneShot(this.aud_cs_damage);
+    		damageFlashTimer = 4f;
 			if (this.health <= 0)
             {
                 gameOver = true;
 				this.fakehud.SetActive(false);
 				this.gameOverScreen.SetActive(true);
-                //RenderSettings.skybox = blackSky; //Sets the skybox black
-                //StartCoroutine(KeepTheHudOff()); //Hides the Hud
             }
         }
 		else if (other.transform.name == "Playtime" & !this.jumpRope & this.playtime.playCool <= 0f)
@@ -171,20 +182,22 @@ public class PlayerScript : MonoBehaviour
 		}
 	}
 	
-	private void hujhud() //this here justchanges color of the icons and text and slider when health is like (3 and below) (yay its so lowquality i can just do shit)
+	public void hujhud()
 	{
-		if (this.health <= 30) 
-		{
-			this.sliderhealthfill.GetComponent<Image>().color = Color.red;//a
-			this.healthBarimg.GetComponent<RawImage>().color = Color.red;//a
-			this.healthtext.GetComponent<TMP_Text>().color = Color.red;//a
-		}
-		else //do poo
-		{
-			this.sliderhealthfill.GetComponent<Image>().color = Color.white;
-			this.healthBarimg.GetComponent<RawImage>().color = Color.white;
-			this.healthtext.GetComponent<TMP_Text>().color = Color.white;
-		}
+    	if (this.health <= 25)
+    	{
+        	this.sliderhealthfill.GetComponent<Image>().color = new Color(172f / 255f, 44f / 255f, 9f / 255f, 1f);
+        	this.healthBarimg.GetComponent<RawImage>().color = Color.red;
+        	this.healthtext.GetComponent<TMP_Text>().color = Color.red;
+			this.jebane.SetActive(true);
+    	}
+    	else
+    	{
+        	this.sliderhealthfill.GetComponent<Image>().color = new Color(1f, 1f, 1f, 0.822f);
+        	this.healthBarimg.GetComponent<RawImage>().color = new Color(1f, 1f, 1f, 0.822f);
+        	this.healthtext.GetComponent<TMP_Text>().color = new Color(1f, 1f, 1f, 0.822f);
+			this.jebane.SetActive(false);
+    	}
 	}
     
 
@@ -376,7 +389,8 @@ public class PlayerScript : MonoBehaviour
 	private Vector3 moveDirection;
 
 	// Token: 0x04000705 RID: 1797
-	private float playerSpeed;
+	public float playerSpeed;
+	public float currentSpeed;
 
 	// Token: 0x04000706 RID: 1798
 	public float stamina;
@@ -430,4 +444,6 @@ public class PlayerScript : MonoBehaviour
 	public GameObject gameOverScreen;
 	public RawImage healthBarimg;
 	public Image sliderhealthfill; //przynajmniej cos robie (whole point of this is to be low quality)
+	private float damageFlashTimer;
+	public GameObject jebane;
 }

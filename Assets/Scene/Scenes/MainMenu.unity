@@ -3907,7 +3907,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 2074953358}
   m_HandleRect: {fileID: 2074953357}
   m_Direction: 2
-  m_Value: 1
+  m_Value: 0
   m_Size: 0.99999994
   m_NumberOfSteps: 0
   m_OnValueChanged:
@@ -39559,7 +39559,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 1}
   m_AnchorMax: {x: 0.5, y: 1}
-  m_AnchoredPosition: {x: -579, y: -50}
+  m_AnchoredPosition: {x: -579.8, y: -50}
   m_SizeDelta: {x: 102, y: 80}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1280243488
@@ -61866,7 +61866,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: -5.5908813, y: -124.56885}
+  m_AnchoredPosition: {x: -5.5908203, y: -124.56885}
   m_SizeDelta: {x: 680.0753, y: 54.9546}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1886548263
@@ -61889,7 +61889,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: SHaldi's Building 2.0 Beta 5
+  m_text: v2.0 beta 6
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 21749360ea10093439a1f9266c91c718, type: 2}
   m_sharedMaterial: {fileID: 2100000, guid: 9ea8bb120e8a8ba4aa942913babb2161, type: 2}

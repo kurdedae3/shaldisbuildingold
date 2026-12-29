@@ -390832,7 +390832,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   db: 0
   baseTime: 3
-  speed: 75
+  speed: 30
   timeToMove: 0
   baldiAnger: 0
   baldiTempAnger: 0
@@ -390857,6 +390857,7 @@ MonoBehaviour:
   baldiAnimator: {fileID: 21483}
   coolDown: 0
   Baldicator: {fileID: 8984250038752229008}
+  gc: {fileID: 21218}
 --- !u!114 &21345
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -573461,6 +573462,7 @@ MonoBehaviour:
   baldiAnimator: {fileID: 613466020}
   coolDown: 0
   Baldicator: {fileID: 8984250038752229008}
+  gc: {fileID: 0}
 --- !u!195 &1237712326
 NavMeshAgent:
   m_ObjectHideFlags: 0

@@ -50,14 +50,14 @@ public class GameControllerScript : MonoBehaviour
         }
         else if (this.mode == "fast")
         {
-            player.walkSpeed *= 2;
-            player.runSpeed *= 2;
-            baldiScrpt.speed *= 2;
+            player.walkSpeed *= 3f;
+            player.runSpeed *= 3;
+            baldiScrpt.speed *= 1.5f;
         }
         else if (this.mode == "hard")
         {
-            baldiScrpt.speed *= 1.75f; 
-            RenderSettings.ambientLight = new Color32(12, 12, 12, 255);  
+            baldiScrpt.speed *= 1.75f;
+            RenderSettings.ambientLight = new Color32(12, 12, 12, 255);
             RenderSettings.skybox = TimeOutSkybox;
             this.playerFlashLight.SetActive(true);
         }
@@ -81,7 +81,7 @@ public class GameControllerScript : MonoBehaviour
         {
             player.walkSpeed *= 0.99f;
             player.runSpeed *= 1.05f;
-            baldiScrpt.speed *= 3;
+            baldiScrpt.speed *= 1.6f;
             RenderSettings.ambientLight = new Color32(12, 12, 12, 255);
             RenderSettings.skybox = TimeOutSkybox;
             this.playerFlashLight.SetActive(true);
@@ -93,7 +93,7 @@ public class GameControllerScript : MonoBehaviour
         this.gameOverDelay = 0.5f;
     }
 
-    // im so evil i posted on gamebanana a beta build of 2.0 called 1.10 beta 3.2 but in reality im on beta 5/6 of 2.0, IM SO EVIL 25th of dec 2026
+    // im so evil i posted on gamebanana a beta build of 2.0 called 1.10 beta 3.2 but in reality im on beta 5/6 of 2.0, IM SO EVIL (25th of dec 2026)
     private void Update()
     {
         if (!this.learningActive)
@@ -178,9 +178,9 @@ public class GameControllerScript : MonoBehaviour
         if (this.player.stamina < 10f) //poorly made, like my health irl
         {
             this.warning.SetActive(true);
-			this.sliderfill.GetComponent<Image>().color = new Color(172f / 255f, 44f / 255f, 9f / 255f, 1f);
-			this.sprintBar.GetComponent<RawImage>().color = Color.red;
-			this.warning.GetComponent<TMP_Text>().color = Color.red;
+            this.sliderfill.GetComponent<Image>().color = new Color(172f / 255f, 44f / 255f, 9f / 255f, 1f);
+            this.sprintBar.GetComponent<RawImage>().color = Color.red;
+            this.warning.GetComponent<TMP_Text>().color = Color.red;
             this.jebaneST.SetActive(true);
         }
         else if (this.player.stamina >= 0f)
@@ -203,7 +203,7 @@ public class GameControllerScript : MonoBehaviour
         if (this.player.gameOver)
         {
             if (this.mode == "endless" && this.notebooks > PlayerPrefs.GetInt("HighBooks") && !this.highScoreText.activeSelf)
-            {   
+            {
                 this.highScoreText.SetActive(true);
             }
             Time.timeScale = 0f;
@@ -237,12 +237,33 @@ public class GameControllerScript : MonoBehaviour
         this.fuckyou();
         this.checkforallnotebookhuj();
         this.checkspeedshit();
+        //this.againworkaroundsinceimtoolazy();
         if (timeout || finaleMode)
         {
             RenderSettings.skybox.SetFloat("_Rotation", Time.time * 10f);
         }
         this.targetNotebooksText.text = this.targetNotebooks.ToString();
     }
+
+    /*public void againworkaroundsinceimtoolazy() //moja prychika upadla 2 lata temu, przez ten kod jest na minusie
+    {
+        if (this.notebooks == 2) // jestem leniem i tyle zamiast remake aktualizowac to siedzie i aktyalizuje to scierwo, nalezy mi sie kara w wiezieniu
+        {
+            ActivateSpoopMode();
+            this.spoopMode = true;
+        }
+    }
+
+    public void kolejnyworkaroundbowyjsciaspierdalajawdó³() // kolejny, no widzisz czego sie podziewasz, to jest tak rozjebane, ni huja chce mi sie to naprawiac
+    {
+        if (this.mode != "endless") // jednak nic 
+        {
+            if (this.notebooks >= this.targetNotebooks)
+            {
+                
+            }
+        }
+    }*/
 
     private void fuckyou()
     {
@@ -332,23 +353,15 @@ public class GameControllerScript : MonoBehaviour
     public void CollectNotebook()
     {
         this.notebooks++;
+        if (this.notebooks == 2 && !this.spoopMode)
+        {
+            this.ActivateSpoopMode();
+        }
         this.UpdateNotebookCount();
-        /*if (this.mode == "story" || this.mode == "endless")
-        {
-            baldiScrpt.speed += 0.5f;
-        }
-        else if (this.mode == "hard" || this.mode == "ultrahard" || this.mode == "fasthard")
-        {
-            baldiScrpt.speed += 1f;
-        }
-        else if (this.mode == "random" || this.mode == "speedrun")
-        {
-            baldiScrpt.speed += UnityEngine.Random.Range(0.2f, 1f);
-        }*/
         scorescript.AddScore(notebookamount);
     }
 
-    //an actual debug menu, zajebiscie
+    //an actual debug menu, zajebiscie, jednak jestem zbyt leniwy
     public void infiniteitems()
     {
         infiniteit = true;
@@ -555,8 +568,7 @@ public class GameControllerScript : MonoBehaviour
 		this.UpdateItemName();
 	}
 
-    // Token: 0x06000975 RID: 2421 RVA: 0x0002245C File Offset: 0x0002085C
-    public void CollectItem(int item_ID)
+    public void CollectItem(int item_ID) // from a random tut too
     {
         for (int i = 0; i < this.item.Length; i++)
         {
@@ -895,8 +907,9 @@ public class GameControllerScript : MonoBehaviour
 		"BBoots",
 		"Magic Powder",
         "1$",
+        "M4A1-S",
+        "fuckerupper",
 	};
-
     public int exitsToCollect = 4;
     public TMP_Text itemText;
     public UnityEngine.Object[] items = new UnityEngine.Object[12];
@@ -938,20 +951,10 @@ public class GameControllerScript : MonoBehaviour
 	public GameObject ExitText;
 	public GameObject nottbok;
 	public GameObject Phone;
-    //public int bsodaAmount;
     public Coroutine moveCoroutine;
 	public GameObject shaldinottoohappy;
     public GameObject efect;
     public Material spookySkyboxMaterial;
-	//public GameObject whythefuckdidyoucollect69notebooks;
-    /*[Header("Double Trouble")]
-    public GameObject cralditutor;
-    public GameObject craldi;
-    public GameObject doubletroublethings;
-    public NormalBaldiMove NormalBaldiMove;*/
-    //public GameObject c4;                     // i might be kinda stupid for that but alteast it doesnt looks like a 2004 game anymore
-    //public GameObject c4soundOBJ;             // i mean like csgo itself is like 14 years old BUT STILL
-    //public AudioClip aud_Scroll;              // i love its hud so since im a litle stealer, and a thief ITS MINE NOW MUHAHAHAHAHAHAHAHHA
     public GameObject REEEEEEEEEEEPEAtHardModeText;
     public GameObject notebooks2ndround;
     public GameObject another12books;
@@ -968,7 +971,6 @@ public class GameControllerScript : MonoBehaviour
 	public GameObject detailtextnoteboos;
     public GameObject Timer;
     public GameObject timeouttimer;
-    ///public AudioClip aud_timeout;
     public GameObject playerFlashLight;
     public GameObject timeoutesc;
     public GameObject timerup;
@@ -979,5 +981,4 @@ public class GameControllerScript : MonoBehaviour
     public int notebookamount;
     public GameObject characters; 
     public TMP_Text targetNotebooksText;
-   // public TMP_Text texttargetNotebooks;
 }

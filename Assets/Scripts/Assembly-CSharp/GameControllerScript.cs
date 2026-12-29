@@ -322,7 +322,7 @@ public class GameControllerScript : MonoBehaviour
             //this.REEEEEEEEEEEPEAtHardMode();
             this.notebooks2ndround.SetActive(true);
         }
-        else if (this.notebooks == 26 && (this.mode == "hard" || this.mode == "hardlazy"))
+        else if (this.notebooks == 26 && (this.mode == "hard" || this.mode == "fasthard" || this.mode == "ultrahard"))
         {
             this.ActivateFinaleMode();
             this.escapeMusic.Play();
@@ -333,7 +333,7 @@ public class GameControllerScript : MonoBehaviour
     {
         this.notebooks++;
         this.UpdateNotebookCount();
-        if (this.mode == "story" || this.mode == "endless")
+        /*if (this.mode == "story" || this.mode == "endless")
         {
             baldiScrpt.speed += 0.5f;
         }
@@ -344,7 +344,7 @@ public class GameControllerScript : MonoBehaviour
         else if (this.mode == "random" || this.mode == "speedrun")
         {
             baldiScrpt.speed += UnityEngine.Random.Range(0.2f, 1f);
-        }
+        }*/
         scorescript.AddScore(notebookamount);
     }
 
@@ -465,10 +465,7 @@ public class GameControllerScript : MonoBehaviour
         this.finaleMode = true;
         if (!timeout)
         {
-            if (PlayerPrefs.GetInt("Rumble") == 1)
-            {
-                this.audioDevice.PlayOneShot(this.aud_escapesomg);
-            }
+            this.audioDevice.PlayOneShot(this.aud_escapesomg);
         }
     }
 
@@ -558,42 +555,23 @@ public class GameControllerScript : MonoBehaviour
 		this.UpdateItemName();
 	}
 
-	// Token: 0x06000975 RID: 2421 RVA: 0x0002245C File Offset: 0x0002085C
-	public void CollectItem(int item_ID)
-	{
-		//this.audioDevice.PlayOneShot(this.aud_ItemPickup);
-		if (this.item[0] == 0)
-		{
-			this.item[0] = item_ID; //Set the item slot to the Item_ID provided
-			this.itemSlot[0].texture = this.itemTextures[item_ID]; //Set the item slot's texture to a texture in a list of textures based on the Item_ID
-		}
-		else if (this.item[1] == 0)
-		{
-			this.item[1] = item_ID; //Set the item slot to the Item_ID provided
-            this.itemSlot[1].texture = this.itemTextures[item_ID]; //Set the item slot's texture to a texture in a list of textures based on the Item_ID
+    // Token: 0x06000975 RID: 2421 RVA: 0x0002245C File Offset: 0x0002085C
+    public void CollectItem(int item_ID)
+    {
+        for (int i = 0; i < this.item.Length; i++)
+        {
+            if (this.item[i] == 0)
+            {
+                this.item[i] = item_ID;
+                this.itemSlot[i].texture = this.itemTextures[item_ID];
+                this.UpdateItemName();
+                return;
+            }
         }
-		else if (this.item[2] == 0)
-		{
-			this.item[2] = item_ID; //Set the item slot to the Item_ID provided
-            this.itemSlot[2].texture = this.itemTextures[item_ID]; //Set the item slot's texture to a texture in a list of textures based on the Item_ID
-        }
-		else if (this.item[3] == 0)
-		{
-			this.item[3] = item_ID; //Set the item slot to the Item_ID provided
-            this.itemSlot[3].texture = this.itemTextures[item_ID]; //Set the item slot's texture to a texture in a list of textures based on the Item_ID
-        }
-		else if (this.item[4] == 0)
-		{
-			this.item[4] = item_ID; //Set the item slot to the Item_ID provided
-            this.itemSlot[4].texture = this.itemTextures[item_ID]; //Set the item slot's texture to a texture in a list of textures based on the Item_ID
-        }
-		else //This one overwrites the currently selected slot when your inventory is full
-		{
-			this.item[this.itemSelected] = item_ID;
-			this.itemSlot[this.itemSelected].texture = this.itemTextures[item_ID];
-		}
-		this.UpdateItemName();
-	}
+        this.item[itemSelected] = item_ID;
+        this.itemSlot[itemSelected].texture = this.itemTextures[item_ID];
+        this.UpdateItemName();
+    }
 
     public void UseItem()
     {
@@ -761,7 +739,8 @@ public class GameControllerScript : MonoBehaviour
             }
         }
     }
-    //and yes ari, craldi scripts are stil in this mother fuckin mod, update, they arent
+
+    //and yes ari, craldi scripts are stil in this mother fuckin mod, update: they arent
     public IEnumerator Speed()
     {
         yield return new WaitForSeconds(UnityEngine.Random.Range(90, 121)); //from a random tutorial....

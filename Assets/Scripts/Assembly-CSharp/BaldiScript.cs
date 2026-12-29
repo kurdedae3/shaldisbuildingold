@@ -131,12 +131,19 @@ public class BaldiScript : MonoBehaviour
 	// Token: 0x060009A9 RID: 2473 RVA: 0x00024930 File Offset: 0x00022D30
 	public void GetAngry(float value)
 	{
-		this.baldiAnger += value; // Increase Baldi's anger by the value provided
-		if (this.baldiAnger < 0.5f) //Cap Baldi anger at a minimum of 0.5
+		this.baldiAnger += value; // Increase SHaldi's anger by the value provided
+        if (this.baldiAnger < 0.5f) //Cap Baldi anger at a minimum of 0.5
 		{
 			this.baldiAnger = 0.5f;
 		}
-		this.baldiWait = -3f * this.baldiAnger / (this.baldiAnger + 2f / this.baldiSpeedScale) + 3f; //Some formula I don't understand.
+		else if (this.gc.mode == "hard" || this.gc.mode == "fasthard" || this.gc.mode == "ultrahard")
+        {
+            if (this.baldiAnger < 1f) //Cap SHaldi's anger at a minimum of 1
+            {
+                this.baldiAnger = 1f;
+            }
+        }
+        this.baldiWait = -3f * this.baldiAnger / (this.baldiAnger + 2f / this.baldiSpeedScale) + 3f; //Some formula I don't understand.
 	}
 
 	// Token: 0x060009AA RID: 2474 RVA: 0x00024992 File Offset: 0x00022D92
@@ -254,5 +261,6 @@ public class BaldiScript : MonoBehaviour
 
 	// Token: 0x0400069B RID: 1691
 	private NavMeshAgent agent;
-	 public Animator Baldicator;
+	public Animator Baldicator;
+	public GameControllerScript gc;
 }

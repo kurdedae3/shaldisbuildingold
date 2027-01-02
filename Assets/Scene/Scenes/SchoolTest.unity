@@ -55665,12 +55665,12 @@ MonoBehaviour:
   m_margin: {x: 0, y: 0, z: 0, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
-  m_hasFontAssetChanged: 0
-  m_renderer: {fileID: 3363}
-  m_maskType: 0
   _SortingLayer: 0
   _SortingLayerID: 0
   _SortingOrder: 0
+  m_hasFontAssetChanged: 0
+  m_renderer: {fileID: 3363}
+  m_maskType: 0
 --- !u!1 &3334
 GameObject:
   m_ObjectHideFlags: 0
@@ -409626,6 +409626,7 @@ MonoBehaviour:
   - {fileID: 2800000, guid: 835f8a4a188506444ad5d7c870658794, type: 3}
   - {fileID: 2800000, guid: 7f921299c1db4f4418b6c8e0291f91db, type: 3}
   - {fileID: 2800000, guid: ba9c7e21e18c9894a90ff6231830f3db, type: 3}
+  infiniteit: 0
   bsodaSpray: {fileID: 1892088781258348, guid: 8a123508831232741994b5c15cfc6491, type: 3}
   alarmClock: {fileID: 1865257239569151, guid: 0eac4b17882f2a946ac100ee119ccf97, type: 3}
   notebookCount: {fileID: 1029201912858039144}
@@ -409634,7 +409635,7 @@ MonoBehaviour:
   warning: {fileID: 0}
   reticle: {fileID: 1479948012862952972}
   itemSelect: {fileID: 1029201913226643962}
-  itemSelectOffset: e0ffffff02000000210000003f0000005f000000
+  itemSelectOffset: []
   gamePaused: 0
   audioDevice: {fileID: 0}
   aud_Soda: {fileID: 8300000, guid: 976c5a7750c892346a6dcf0e36bce818, type: 3}
@@ -409660,15 +409661,10 @@ MonoBehaviour:
   ExitText: {fileID: 1083741090}
   nottbok: {fileID: 559921240}
   Phone: {fileID: 1814144141}
-  bsodaAmount: 0
   shaldinottoohappy: {fileID: 509817641}
   efect: {fileID: 247976870}
   spookySkyboxMaterial: {fileID: 2100000, guid: 470fdf1b5a71cce4fae87fe1731bdab6,
     type: 2}
-  whythefuckdidyoucollect69notebooks: {fileID: 509817641}
-  c4: {fileID: 509817641}
-  c4soundOBJ: {fileID: 509817641}
-  aud_Scroll: {fileID: 8300000, guid: 06c1f45021a57bdec958db13413a88f2, type: 3}
   REEEEEEEEEEEPEAtHardModeText: {fileID: 509817641}
   notebooks2ndround: {fileID: 353532317}
   another12books: {fileID: 353532317}
@@ -409678,6 +409674,8 @@ MonoBehaviour:
   targetNotebooks: 14
   sprintBar: {fileID: 0}
   sliderfill: {fileID: 0}
+  jebaneST: {fileID: 0}
+  aud_ItemPickup: {fileID: 0}
   detailtext: {fileID: 1376135006}
   detailtextnoteboos: {fileID: 2132416159}
   Timer: {fileID: 1029201912980472125}
@@ -409687,6 +409685,11 @@ MonoBehaviour:
   timerup: {fileID: 1029201911534715068}
   timeout: 0
   TimeOutSkybox: {fileID: 2100000, guid: 09e1cc69b43d65e9c8aa87ed8b9db001, type: 2}
+  scorescript: {fileID: 0}
+  bsodaAmount: 0
+  notebookamount: 0
+  characters: {fileID: 0}
+  targetNotebooksText: {fileID: 0}
 --- !u!114 &21219
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -409787,6 +409790,8 @@ MonoBehaviour:
   staminaRate: 10
   guilt: 0
   initGuilt: 0
+  playerSpeed: 0
+  currentSpeed: 0
   stamina: 0
   cc: {fileID: 20557}
   gottaSweep: {fileID: 20563}
@@ -409810,6 +409815,7 @@ MonoBehaviour:
   gameOverScreen: {fileID: 0}
   healthBarimg: {fileID: 2031854888}
   sliderhealthfill: {fileID: 1309262453}
+  jebane: {fileID: 0}
 --- !u!114 &21230
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -410868,6 +410874,7 @@ MonoBehaviour:
   baldiAnimator: {fileID: 21483}
   coolDown: 0
   Baldicator: {fileID: 8984250038752229008}
+  gc: {fileID: 0}
 --- !u!114 &21345
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -480333,12 +480340,12 @@ MonoBehaviour:
   m_margin: {x: 0, y: 0, z: 0, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
-  m_hasFontAssetChanged: 0
-  m_renderer: {fileID: 447863531}
-  m_maskType: 0
   _SortingLayer: 0
   _SortingLayerID: 0
   _SortingOrder: 0
+  m_hasFontAssetChanged: 0
+  m_renderer: {fileID: 447863531}
+  m_maskType: 0
 --- !u!222 &447863530
 CanvasRenderer:
   m_ObjectHideFlags: 2
@@ -511121,12 +511128,12 @@ MonoBehaviour:
   m_margin: {x: 0, y: 0, z: 0, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
-  m_hasFontAssetChanged: 0
-  m_renderer: {fileID: 658173426}
-  m_maskType: 0
   _SortingLayer: 0
   _SortingLayerID: 0
   _SortingOrder: 0
+  m_hasFontAssetChanged: 0
+  m_renderer: {fileID: 658173426}
+  m_maskType: 0
 --- !u!23 &658173426
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -600243,6 +600250,7 @@ MonoBehaviour:
   baldiAnimator: {fileID: 613466020}
   coolDown: 0
   Baldicator: {fileID: 8984250038752229008}
+  gc: {fileID: 0}
 --- !u!195 &1237712326
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -666095,12 +666103,12 @@ MonoBehaviour:
   m_margin: {x: 0, y: 0, z: 0, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
-  m_hasFontAssetChanged: 0
-  m_renderer: {fileID: 1679069456}
-  m_maskType: 0
   _SortingLayer: 0
   _SortingLayerID: 0
   _SortingOrder: 0
+  m_hasFontAssetChanged: 0
+  m_renderer: {fileID: 1679069456}
+  m_maskType: 0
 --- !u!23 &1679069456
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -677423,12 +677431,12 @@ MonoBehaviour:
   m_margin: {x: 0, y: 0, z: 0, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
-  m_hasFontAssetChanged: 0
-  m_renderer: {fileID: 1755750884}
-  m_maskType: 0
   _SortingLayer: 0
   _SortingLayerID: 0
   _SortingOrder: 0
+  m_hasFontAssetChanged: 0
+  m_renderer: {fileID: 1755750884}
+  m_maskType: 0
 --- !u!23 &1755750884
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -716299,12 +716307,12 @@ MonoBehaviour:
   m_margin: {x: 0, y: 0, z: 0, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
-  m_hasFontAssetChanged: 0
-  m_renderer: {fileID: 2002579585}
-  m_maskType: 0
   _SortingLayer: 0
   _SortingLayerID: 0
   _SortingOrder: 0
+  m_hasFontAssetChanged: 0
+  m_renderer: {fileID: 2002579585}
+  m_maskType: 0
 --- !u!23 &2002579585
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -1078769,6 +1078777,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   hands: {fileID: 5556430834907901046}
+  player: {fileID: 0}
   isWalking: 0
 --- !u!114 &5556430834824141298
 MonoBehaviour:
@@ -1078887,6 +1078896,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   hands: {fileID: 5556430834907901046}
+  player: {fileID: 0}
   isWalking: 0
 --- !u!1 &5556430834907901044
 GameObject:
@@ -1159236,6 +1159246,11 @@ PrefabInstance:
       propertyPath: gs
       value: 
       objectReference: {fileID: 21218}
+    - target: {fileID: 2540687323925083685, guid: 00508d0b169f5d9078ec3c5e5949eab9,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2649729302045659933, guid: 00508d0b169f5d9078ec3c5e5949eab9,
         type: 3}
       propertyPath: m_AnchorMax.y

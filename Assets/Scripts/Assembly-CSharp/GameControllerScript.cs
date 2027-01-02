@@ -86,6 +86,11 @@ public class GameControllerScript : MonoBehaviour
             RenderSettings.skybox = TimeOutSkybox;
             this.playerFlashLight.SetActive(true);
         }
+        else if (this.mode == "bosstest")
+        {
+            RenderSettings.ambientLight = new Color32(12, 12, 12, 255);
+            RenderSettings.skybox = TimeOutSkybox;
+        }
         this.schoolMusic.Play(); //Play the school music
         this.LockMouse(); //Prevent the mouse from moving
         this.UpdateNotebookCount();
@@ -243,28 +248,16 @@ public class GameControllerScript : MonoBehaviour
             RenderSettings.skybox.SetFloat("_Rotation", Time.time * 10f);
         }
         this.targetNotebooksText.text = this.targetNotebooks.ToString();
-    }
-
-    /*public void againworkaroundsinceimtoolazy() //moja prychika upadla 2 lata temu, przez ten kod jest na minusie
-    {
-        if (this.notebooks == 2) // jestem leniem i tyle zamiast remake aktualizowac to siedzie i aktyalizuje to scierwo, nalezy mi sie kara w wiezieniu
+        if (this.item[this.itemSelected] == 13)
         {
-            ActivateSpoopMode();
-            this.spoopMode = true;
+            this.handHolder.SetActive(false);
+        }
+        else
+        {
+            this.handHolder.SetActive(true);
         }
     }
-
-    public void kolejnyworkaroundbowyjsciaspierdalajawdÛ≥() // kolejny, no widzisz czego sie podziewasz, to jest tak rozjebane, ni huja chce mi sie to naprawiac
-    {
-        if (this.mode != "endless") // jednak nic 
-        {
-            if (this.notebooks >= this.targetNotebooks)
-            {
-                
-            }
-        }
-    }*/
-
+    //skonczy sie na tym ze je przywroce
     private void fuckyou()
     {
         if ((this.mode == "hard" || this.mode == "fasthard" || this.mode == "ultrahard") && this.notebooks == 14 && !this.finaleMode)
@@ -277,7 +270,8 @@ public class GameControllerScript : MonoBehaviour
         }
     } // yes i was too lazy to fix it normaly, pak you bradar
      //huj was w dupe 
-
+    //i cant do nathan, nathan ?, whos nathan, whos laughing in the living, grasz na kontroleze z milionem trylionem wspomagaczy, nie moge zrobic natana, nie mo≈ºesz zrobic natana ?,
+   //kim jest natan, kto sie smieje w salonie
     private void checkforallnotebookhuj() //this checks norebooks, WHY, cuz i have enough of fucking with this code, KURWAAAAAAAAAAAAAAAAAAAAA
     {
         if ((this.mode == "hard" || this.mode == "fasthard" || this.mode == "ultrahard") && this.notebooks == 26 && !this.finaleMode) //zobaczymy jak bardzo wlasnie spierdolilem cala gre
@@ -347,6 +341,11 @@ public class GameControllerScript : MonoBehaviour
         {
             this.ActivateFinaleMode();
             this.escapeMusic.Play();
+        }
+        else if (this.mode == "bosstest")
+        {
+            targetNotebooks = 14;
+            this.notebookCount.text = this.notebooks.ToString();
         }
     }
 
@@ -594,6 +593,7 @@ public class GameControllerScript : MonoBehaviour
                 this.player.health+=UnityEngine.Random.Range(11, 30); //im dumb, im really fucking dumb
                 this.player.stamina = this.player.maxStamina * 4f;
                 this.ResetItem();
+                scorescript.AddScore(notebookamount);
             }
             else if (this.item[this.itemSelected] == 2)
             {
@@ -749,6 +749,12 @@ public class GameControllerScript : MonoBehaviour
 					}
                 }
             }
+            else if (this.item[this.itemSelected] == 13)
+            {
+                this.player.ActivateBoots();
+                base.StartCoroutine(this.BootAnimation());
+                this.ResetItem();
+            }
         }
     }
 
@@ -890,8 +896,8 @@ public class GameControllerScript : MonoBehaviour
 	public bool mouseLocked;
 	public int exitsReached;
 	public int itemSelected;
-	public int[] item = new int[9];
-	public RawImage[] itemSlot = new RawImage[9];
+	public int[] item = new int[5];
+	public RawImage[] itemSlot = new RawImage[5];
 	public string[] itemNames = new string[]
 	{
 		"Nothing",
@@ -981,4 +987,7 @@ public class GameControllerScript : MonoBehaviour
     public int notebookamount;
     public GameObject characters; 
     public TMP_Text targetNotebooksText;
+    public GameObject handHolder;
+    public GameObject itemHolder;
+    public GameObject equippingHand;
 }

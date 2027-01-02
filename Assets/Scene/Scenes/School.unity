@@ -389769,8 +389769,8 @@ MonoBehaviour:
   flipaturn: 0
   frozenPosition: {x: 0, y: 0, z: 0}
   mouseSensitivity: 1
-  walkSpeed: 15
-  runSpeed: 20
+  walkSpeed: 14
+  runSpeed: 19
   slowSpeed: 0
   maxStamina: 100
   staminaRate: 9
@@ -1054919,7 +1054919,7 @@ Transform:
   m_GameObject: {fileID: 5556430834907901044}
   serializedVersion: 2
   m_LocalRotation: {x: 0.16351946, y: -0.68793905, z: -0.16351892, w: 0.6879411}
-  m_LocalPosition: {x: -3.3999987, y: -8.126312, z: 0.09201982}
+  m_LocalPosition: {x: -3, y: -8.126312, z: 0.09201982}
   m_LocalScale: {x: 0.2642488, y: 0.3404721, z: 0.2642488}
   m_ConstrainProportionsScale: 0
   m_Children:
